@@ -55,9 +55,9 @@ export default function BusinessInfo({ lang = 'ko', info = BUSINESS_INFO, classN
   ];
 
   return (
-    <section aria-label={t.heading} className={`text-xs text-muted ${className}`}>
-      <h2 className="text-xs font-bold text-foreground mb-2">{t.heading}</h2>
-      <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1">
+    <section aria-label={t.heading} className={`text-[13px] text-muted ${className}`}>
+      <h2 className="mb-2 text-[13px] font-bold text-foreground">{t.heading}</h2>
+      <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1.5 leading-snug">
         {rows
           .filter((row): row is [string, string] => Boolean(row[1]))
           .map(([label, value]) => (
@@ -69,7 +69,7 @@ export default function BusinessInfo({ lang = 'ko', info = BUSINESS_INFO, classN
         <div className="contents">
           <dt className="whitespace-nowrap">{t.email}</dt>
           <dd className="break-words">
-            <a href={`mailto:${info.email}`} className="text-primary underline underline-offset-2">
+            <a href={`mailto:${info.email}`} className="text-[#B8440A] underline underline-offset-2 dark:text-[#FF8A3D]">
               {info.email}
             </a>
           </dd>

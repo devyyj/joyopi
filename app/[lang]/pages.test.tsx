@@ -202,6 +202,13 @@ describe('앱 (제품)', () => {
     expect((await meta(appsMeta, 'en')).title).toBe('Apps — JOYOPI');
     expect(screen.getByRole('heading', { level: 1, name: '앱' })).toBeInTheDocument();
     expect(hrefs()).toEqual(expect.arrayContaining(['/ko/apps/rockgazing', '/ko/apps/agirok']));
+    // 2026-11-29 개편: 홈 앱 카드와 같은 방식. 스토어 버튼은 앱 이름으로 구분하고, 지원·처리방침으로 바로 간다.
+    // 앱 이름(카드 전체)과 같은 곳으로 가는 「자세히 보기」는 없다
+    expect(screen.getByRole('link', { name: '돌멍타임 받으러 가기(새 창에서 열려요)' })).toHaveAttribute('target', '_blank');
+    expect(screen.getByRole('link', { name: '아기록 지원' })).toHaveAttribute('href', '/ko/apps/agirok/support');
+    expect(document.body.textContent).not.toContain('자세히 보기');
+    // 머리 칸 숫자: 낭독은 그 언어 문장으로
+    expect(screen.getByRole('list', { name: '앱 수' }).textContent).toContain('전체 4');
   });
 
   it('돌멍타임(Rockgazing) 소개: 이름·특징·스토어 상태, 개인정보 처리방침·지원 링크', async () => {

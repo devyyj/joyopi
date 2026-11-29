@@ -6,6 +6,7 @@ import ExternalLink from '@/app/components/external-link';
 import { CONTACT_EMAIL } from '@/app/apps/_lib/business-info';
 import { getApps } from '@/app/apps/_lib/apps';
 import { appTheme } from '@/app/apps/_lib/app-theme';
+import { bandButton, bandYellow, cardOutline, tile } from '@/app/components/tile-style';
 
 export const metadata: Metadata = {
   title: '약관·정책 — 조요피',
@@ -20,7 +21,7 @@ const OTHER_LANGS = [
 export default function PoliciesPage() {
   const apps = getApps('ko');
   return (
-    <div className="mx-auto grid w-full max-w-[1160px] gap-4 px-4 pb-14 pt-2 sm:grid-cols-2 lg:grid-cols-4">
+    <div className="mx-auto grid w-full max-w-[1160px] gap-4 px-4 pb-14 pt-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5">
       <div className="col-span-full">
         <PageHero
           prompt="cat policies"
@@ -32,9 +33,8 @@ export default function PoliciesPage() {
       {apps.map((app) => {
         const c = appTheme(app.slug);
         const docs = app.links.filter((l) => !l.href.endsWith('/support'));
-        const row = app.slug === 'rockgazing' ? 'bg-white/10 hover:bg-white/15' : 'bg-white text-[#1B1B1B] hover:bg-[#FBFAF6]';
         return (
-          <section key={app.slug} aria-labelledby={`p-${app.slug}`} className={`flex flex-col gap-3.5 rounded-[28px] p-6 ${c.tile} ${c.text}`}>
+          <section key={app.slug} aria-labelledby={`p-${app.slug}`} className={`${tile} flex flex-col gap-3.5 ${c.tile} ${c.text}`}>
             <div className="flex items-center gap-3">
               <Image src={app.icon} alt="" width={52} height={52} className="h-[52px] w-[52px] rounded-[14px]" />
               <h2 id={`p-${app.slug}`} className="font-display text-[23px]">
@@ -45,7 +45,7 @@ export default function PoliciesPage() {
               {docs.map((d) => {
                 const path = d.href.replace(/^\/ko/, '');
                 return (
-                  <li key={d.href} className={`rounded-2xl ${row}`}>
+                  <li key={d.href} className={`rounded-2xl ${c.chip}`}>
                     <Link href={d.href} className="flex min-h-11 items-center justify-between px-3.5 text-sm">
                       {d.label} <span aria-hidden="true">→</span>
                     </Link>
@@ -64,7 +64,7 @@ export default function PoliciesPage() {
         );
       })}
 
-      <section className="col-span-full flex flex-wrap gap-6 rounded-[28px] bg-card p-7 text-card-foreground">
+      <section className={`${tile} col-span-full flex flex-wrap gap-6 ${cardOutline}`}>
         <div className="flex-[1_1_300px]">
           <h2 className="font-display text-2xl">joyopi.com 「의견 보내기」</h2>
           <p className="mt-2 text-[15px] leading-relaxed">이 사이트의 「의견 보내기」로 의견을 보내면 아래 정보를 받아요. 로그인은 필요 없어요.</p>
@@ -85,9 +85,9 @@ export default function PoliciesPage() {
         </dl>
       </section>
 
-      <section className="col-span-full flex flex-wrap items-center justify-between gap-3.5 rounded-[28px] bg-[#FFE8A3] px-7 py-6 text-[#1B1B1B]">
+      <section className={`${tile} col-span-full flex flex-wrap items-center justify-between gap-3.5 ${bandYellow}`}>
         <p className="text-[15px]">정책에 대한 문의는 메일로 보내 주세요.</p>
-        <ExternalLink href={`mailto:${CONTACT_EMAIL}`} lang="ko" className="min-h-12 rounded-full bg-[#1B1B1B] px-6 text-[#F5F2EA]">
+        <ExternalLink href={`mailto:${CONTACT_EMAIL}`} lang="ko" className={bandButton}>
           {CONTACT_EMAIL}
         </ExternalLink>
       </section>

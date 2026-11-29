@@ -4,6 +4,7 @@ import { useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import PageHero from '@/app/components/page-hero';
+import { cardOutline, tile } from '@/app/components/tile-style';
 import type { NewsEntry } from './_lib/all-news';
 
 interface Source {
@@ -53,7 +54,7 @@ export default function NewsList({ items, sources }: { items: NewsEntry[]; sourc
                 const site = n.source === 'site';
                 return (
                   <li key={n.key}>
-                    <article className={`flex h-full flex-col gap-2.5 rounded-[28px] p-6 ${site ? 'bg-[#1B1B1B] text-[#F5F2EA] dark:ring-1 dark:ring-white/10' : 'bg-card text-card-foreground'}`}>
+                    <article className={`${tile} flex h-full flex-col gap-2.5 ${site ? 'bg-[#1B1B1B] text-[#F5F2EA] dark:bg-[#221F1B] dark:ring-1 dark:ring-white/10' : cardOutline}`}>
                       <div className="flex items-center gap-2.5">
                         {n.icon ? (
                           <Image src={n.icon} alt="" width={40} height={40} className="h-10 w-10 rounded-xl" />
@@ -67,11 +68,11 @@ export default function NewsList({ items, sources }: { items: NewsEntry[]; sourc
                           {n.tag}
                         </span>
                       </div>
-                      <time dateTime={n.date} className={`text-[13px] ${site ? 'text-[#BDB6A8]' : 'text-muted'}`}>
+                      <time dateTime={n.date} className={`font-brand text-[12px] tabular-nums ${site ? 'text-[#BDB6A8]' : 'text-muted'}`}>
                         {n.date}
                       </time>
                       <h3 className="font-display text-[22px] leading-snug">
-                        <Link href={n.href} className="underline-offset-4 hover:underline">
+                        <Link href={n.href} className="m-link">
                           {n.title}
                         </Link>
                       </h3>

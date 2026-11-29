@@ -12,6 +12,7 @@ import { getHomeNews } from '@/app/_data/home-news';
 import FeedbackButton from '@/app/components/feedback/feedback-dialog';
 import ExternalLink, { NewWindowIcon } from '@/app/components/external-link';
 import VisitorLine from '@/app/components/visitor-line';
+import { bandButton, bandYellow, monoLabel, pill, tile } from '@/app/components/tile-style';
 import type { Lang } from '@/app/_i18n/config';
 import { feedbackTargets } from '@/app/components/feedback/targets';
 import { YOUTUBE_CHANNEL_URL } from '@/utils/youtube/feed';
@@ -33,11 +34,8 @@ const HERO_FONTS: Record<Lang, string[]> = {
   en: ['hero-latin.woff2'],
 };
 
-const pill = 'm-btn inline-flex min-h-11 items-center rounded-full px-[18px] text-[15px]';
-// 타일 공통: 모서리 28px, 안쪽 여백. 화면에 들어올 때 떠오르고 마우스를 올리면 살짝 뜬다(app/globals.css 「모션」)
-const tile = 'm-tile rounded-[28px] p-6 sm:p-7';
-// 섹션 위의 작은 모노 라벨(작업실 장부 콘셉트). 화면 낭독기에는 섹션 제목(h2)만 읽힌다
-const label = 'font-brand text-[12px] font-extrabold uppercase tracking-[.08em] text-muted';
+// 타일·알약·모노 라벨은 사이트 공통(app/components/tile-style.ts)
+const label = monoLabel;
 
 type HomeText = ReturnType<typeof getDictionary>['home'];
 
@@ -306,7 +304,7 @@ export default async function Home({ params }: LangParams) {
       </div>
 
       {/* 의견 보내기: 전체 폭의 얇은 띠 */}
-      <section className={`${tile} mt-4 flex flex-wrap items-center justify-between gap-x-8 gap-y-4 bg-[#FFE8A3] text-[#1B1B1B] dark:bg-[#2A2516] dark:text-[#F5F2EA] dark:ring-1 dark:ring-white/10`}>
+      <section className={`${tile} mt-4 flex flex-wrap items-center justify-between gap-x-8 gap-y-4 ${bandYellow}`}>
         <div className="min-w-0 flex-[1_1_420px]">
           <h2 className="font-display text-[24px] leading-tight sm:text-[26px]">
             {t.feedbackTitle[0]} {t.feedbackTitle[1]}
@@ -314,7 +312,7 @@ export default async function Home({ params }: LangParams) {
           <p className="mt-1.5 text-[15px] leading-relaxed">{t.feedbackBody}</p>
         </div>
         <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-          <FeedbackButton lang={lang} apps={feedbackTargets(apps)} className="m-btn inline-flex min-h-12 cursor-pointer items-center rounded-full bg-[#1B1B1B] px-6 text-base text-[#F5F2EA] dark:bg-[#F5F2EA] dark:text-[#1B1B1B]">
+          <FeedbackButton lang={lang} apps={feedbackTargets(apps)} className={bandButton}>
             {dict.feedback.title}
           </FeedbackButton>
           <p className="flex flex-wrap items-center gap-x-2 px-2 text-[14px]">

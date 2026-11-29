@@ -15,7 +15,7 @@ export default function NewsPage() {
     { id: 'site', name: '사이트', icon: null },
   ];
   return (
-    <div className="mx-auto flex w-full max-w-[1160px] flex-col gap-4 px-4 pb-14 pt-2">
+    <div className="mx-auto flex w-full max-w-[1160px] flex-col gap-4 px-4 pb-14 pt-4 lg:gap-5">
       <NewsList items={getAllNews()} sources={sources} />
     </div>
   );

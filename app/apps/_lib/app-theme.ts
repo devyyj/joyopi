@@ -17,9 +17,11 @@ export interface AppTheme {
   soft: string;
 }
 
+// 어두운 모드에서는 같은 색상(hue)의 어두운 타일(명도 22~26%)과 밝은 글자로 바꾼다(2026-11-29 개편).
+// 흰 바탕이 필요한 곳(칩·문서 줄)은 chip을 쓴다. 페이지에서 bg-white를 직접 쓰지 않는다.
 const THEMES: Record<string, AppTheme> = {
   rockgazing: {
-    tile: 'bg-[#2C3550]',
+    tile: 'bg-[#2C3550] dark:bg-[#262E45]',
     text: 'text-[#F5F2EA]',
     sub: 'text-[#DDD6C8]',
     chip: 'bg-white/15',
@@ -28,30 +30,30 @@ const THEMES: Record<string, AppTheme> = {
     soft: 'bg-[#DDE2F0]',
   },
   ssamkejul: {
-    tile: 'bg-[#FFE3CF]',
-    text: 'text-[#1B1B1B]',
-    sub: 'text-[#5E4A3C]',
-    chip: 'bg-white',
-    button: 'bg-[#1B1B1B] text-[#F5F2EA]',
-    outline: 'border-2 border-[#1B1B1B] text-[#1B1B1B]',
+    tile: 'bg-[#FFE3CF] dark:bg-[#3A2A20]',
+    text: 'text-[#1B1B1B] dark:text-[#F5F2EA]',
+    sub: 'text-[#5E4A3C] dark:text-[#D9C6B6]',
+    chip: 'bg-white text-[#1B1B1B] dark:bg-white/12 dark:text-[#F5F2EA]',
+    button: 'bg-[#1B1B1B] text-[#F5F2EA] dark:bg-[#F5F2EA] dark:text-[#1B1B1B]',
+    outline: 'border-2 border-[#1B1B1B] text-[#1B1B1B] dark:border-[#F5F2EA]/70 dark:text-[#F5F2EA]',
     soft: 'bg-[#FFE3CF]',
   },
   agirok: {
-    tile: 'bg-[#E3EEF8]',
-    text: 'text-[#1B1B1B]',
-    sub: 'text-[#44505C]',
-    chip: 'bg-white',
-    button: 'bg-[#1B1B1B] text-[#F5F2EA]',
-    outline: 'border-2 border-[#1B1B1B] text-[#1B1B1B]',
+    tile: 'bg-[#E3EEF8] dark:bg-[#1F2A36]',
+    text: 'text-[#1B1B1B] dark:text-[#F5F2EA]',
+    sub: 'text-[#44505C] dark:text-[#B9C6D3]',
+    chip: 'bg-white text-[#1B1B1B] dark:bg-white/12 dark:text-[#F5F2EA]',
+    button: 'bg-[#1B1B1B] text-[#F5F2EA] dark:bg-[#F5F2EA] dark:text-[#1B1B1B]',
+    outline: 'border-2 border-[#1B1B1B] text-[#1B1B1B] dark:border-[#F5F2EA]/70 dark:text-[#F5F2EA]',
     soft: 'bg-[#E3EEF8]',
   },
   likeloop: {
-    tile: 'bg-[#EEE6FA]',
-    text: 'text-[#1B1B1B]',
-    sub: 'text-[#4E4560]',
-    chip: 'bg-white',
-    button: 'bg-[#1B1B1B] text-[#F5F2EA]',
-    outline: 'border-2 border-[#1B1B1B] text-[#1B1B1B]',
+    tile: 'bg-[#EEE6FA] dark:bg-[#2B2438]',
+    text: 'text-[#1B1B1B] dark:text-[#F5F2EA]',
+    sub: 'text-[#4E4560] dark:text-[#C8BEDA]',
+    chip: 'bg-white text-[#1B1B1B] dark:bg-white/12 dark:text-[#F5F2EA]',
+    button: 'bg-[#1B1B1B] text-[#F5F2EA] dark:bg-[#F5F2EA] dark:text-[#1B1B1B]',
+    outline: 'border-2 border-[#1B1B1B] text-[#1B1B1B] dark:border-[#F5F2EA]/70 dark:text-[#F5F2EA]',
     soft: 'bg-[#EEE6FA]',
   },
 };

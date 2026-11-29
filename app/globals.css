@@ -63,10 +63,13 @@ body {
   -webkit-font-smoothing: antialiased;
   min-height: 100vh;
   line-height: 1.5;
-  /* 한글이 단어 중간(「비교되/는」)에서 끊기지 않게 어절 단위로 줄을 바꾼다. 아주 긴 낱말만 중간에서 끊는다 */
-  word-break: keep-all;
   overflow-wrap: break-word;
 }
+
+/* 한글이 단어 중간(「비교되/는」)에서 끊기지 않게 어절 단위로 줄을 바꾼다. 한국어에만 적용한다:
+   띄어쓰기가 없는 일본어·중국어에 keep-all을 걸면 줄을 아예 못 바꿔 화면 밖으로 넘친다(lang 속성 기준) */
+:lang(ko) { word-break: keep-all; }
+:lang(ja), :lang(zh) { word-break: normal; }
 
 /* 키보드 포커스: 어두운 선 + 바탕색 테두리를 겹쳐 어떤 타일 색 위에서도 보이게 한다 */
 :focus-visible {
@@ -150,12 +153,13 @@ body[data-hide-header="true"] footer[data-site-footer] {
 @property --n { syntax: "<integer>"; inherits: false; initial-value: 0; }
 
 @media (prefers-reduced-motion: no-preference) {
-  /* 히어로 `> hello_` 타이핑(장식 글자, aria-hidden) */
+  /* 인사·페이지 머리의 터미널 머리글 타이핑(장식 글자, aria-hidden) */
   .m-type {
     display: inline-block; overflow: hidden; white-space: nowrap; vertical-align: bottom;
-    width: 0; animation: m-type var(--dur-slow) steps(8, end) 120ms forwards;
+    width: 0; animation: m-type var(--dur-slow) steps(var(--type-ch, 8), end) 120ms forwards;
   }
-  @keyframes m-type { to { width: 8ch; } }
+  /* 글자 수(--type-ch)만큼 한 글자씩. 모노 글꼴이라 1ch가 한 글자 폭이다 */
+  @keyframes m-type { to { width: calc(var(--type-ch, 8) * 1ch); } }
 
   /* 브랜드 커서 `_`: 타이핑이 끝난 뒤 3번 깜빡이고 켜진 채로 멈춘다 */
   .cursor-blink { animation: cursor-blink 1s step-end .6s 3; }

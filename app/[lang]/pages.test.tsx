@@ -120,10 +120,25 @@ describe('홈', () => {
       ]),
     );
     expect(container.textContent).toContain('곧 나와요');
-    // 스토어·유튜브·인프런처럼 사이트 밖으로 나가는 버튼은 새 창 + 접근 이름 끝 안내
-    const store = screen.getAllByRole('link', { name: '받으러 가기(새 창에서 열려요)' });
+    // 앱 묶음은 h2 「앱」, 앱 이름은 그 아래 h3 (2026-11-29 홈 개편)
+    expect(screen.getByRole('heading', { level: 2, name: '앱' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 3, name: '돌멍타임' })).toBeInTheDocument();
+    // 스토어·유튜브·인프런처럼 사이트 밖으로 나가는 버튼은 새 창 + 접근 이름 끝 안내. 스토어 버튼은 앱 이름으로 구분한다
+    const store = screen.getAllByRole('link', { name: /받으러 가기\(새 창에서 열려요\)$/ });
     expect(store.length).toBe(3);
     expect(store.every((a) => a.getAttribute('target') === '_blank')).toBe(true);
+    expect(screen.getByRole('link', { name: '돌멍타임 받으러 가기(새 창에서 열려요)' })).toBeInTheDocument();
+    // 받은 앱 사용자를 위해 출시 앱마다 지원·처리방침으로 바로 간다. 앱 이름 링크와 같은 곳인 「자세히 보기」는 없다
+    expect(hrefs()).toEqual(expect.arrayContaining(['/ko/apps/rockgazing/support', '/ko/apps/rockgazing/privacy', '/ko/apps/ssamkejul/support']));
+    expect(container.textContent).not.toContain('자세히 보기');
+    // 인사의 장부 통계: 출시 앱·준비 중·강의·수강생. 「만드는 사람」은 뺐다
+    const stats = container.querySelector('dl');
+    expect(stats?.textContent).toMatch(/만든 앱\s*3/);
+    expect(stats?.textContent).toMatch(/준비 중\s*1/);
+    expect(stats?.textContent).toMatch(/수강생\s*195/);
+    expect(container.textContent).not.toContain('만드는 사람');
+    // 헤더 「영상·강의」가 가리키는 묶음
+    expect(container.querySelector('#media')).not.toBeNull();
     expect(screen.getByRole('link', { name: '채널 보기(새 창에서 열려요)' })).toHaveAttribute('target', '_blank');
     // 유튜브: 채널·최근 영상·쇼츠
     expect(hrefs()).toEqual(
@@ -139,6 +154,7 @@ describe('홈', () => {
     // 의견 보내기는 로그인 없이 창으로, 긴 문의는 메일
     expect(screen.getByRole('button', { name: '의견 보내기' })).toBeInTheDocument();
     expect(hasMailLink()).toBe(true);
+    expect(container.textContent).toContain('같이 일하자는 제안은 메일로 보내 주세요');
     expect(hrefs()).not.toContain('/board');
     expect(container.innerHTML).not.toContain('/echo');
   });
@@ -186,6 +202,13 @@ describe('앱 (제품)', () => {
     expect((await meta(appsMeta, 'en')).title).toBe('Apps — JOYOPI');
     expect(screen.getByRole('heading', { level: 1, name: '앱' })).toBeInTheDocument();
     expect(hrefs()).toEqual(expect.arrayContaining(['/ko/apps/rockgazing', '/ko/apps/agirok']));
+    // 2026-11-29 개편: 홈 앱 카드와 같은 방식. 스토어 버튼은 앱 이름으로 구분하고, 지원·처리방침으로 바로 간다.
+    // 앱 이름(카드 전체)과 같은 곳으로 가는 「자세히 보기」는 없다
+    expect(screen.getByRole('link', { name: '돌멍타임 받으러 가기(새 창에서 열려요)' })).toHaveAttribute('target', '_blank');
+    expect(screen.getByRole('link', { name: '아기록 지원' })).toHaveAttribute('href', '/ko/apps/agirok/support');
+    expect(document.body.textContent).not.toContain('자세히 보기');
+    // 머리 칸 숫자: 낭독은 그 언어 문장으로
+    expect(screen.getByRole('list', { name: '앱 수' }).textContent).toContain('전체 4');
   });
 
   it('돌멍타임(Rockgazing) 소개: 이름·특징·스토어 상태, 개인정보 처리방침·지원 링크', async () => {
@@ -286,11 +309,11 @@ describe('에코', () => {
 describe('돌멍타임(Rockgazing) 문서 — 언어별 페이지는 그 언어 하나만', () => {
   it('개인정보 처리방침(ko): 제목, 필수 항목, 문의 메일. 다른 언어 구역은 없다', async () => {
     const { container } = await renderPage(RockgazingPrivacy, 'ko');
-    expect((await meta(rockgazingPrivacyMeta, 'ko')).title).toBe('돌멍타임 개인정보 처리방침');
+    expect((await meta(rockgazingPrivacyMeta, 'ko')).title).toBe('돌멍타임 개인정보처리방침');
     expect(container.querySelector('section#ko')).toHaveAttribute('lang', 'ko');
     expect(container.querySelector('section#en')).toBeNull();
     expect(container.querySelector('section#ja')).toBeNull();
-    expect(screen.getByRole('heading', { level: 1, name: '돌멍타임 개인정보 처리방침' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 1, name: '돌멍타임 개인정보처리방침' })).toBeInTheDocument();
     expect(hasMailLink()).toBe(true);
     const text = container.textContent ?? '';
     // 1.0.0 동작: 분석·오류 수집(PostHog, 독일 저장)과 실제 날씨(위치, Apple WeatherKit)

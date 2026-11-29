@@ -44,6 +44,14 @@ describe('SiteFooter (공통 푸터)', () => {
     expect(screen.getByRole('link', { name: 'ベビろく プライバシーポリシー' })).toHaveAttribute('href', '/ja/apps/agirok/privacy');
   });
 
+  it('언어 목록: 같은 페이지의 세 언어로, 지금 언어 표시 (2026-11-29 개편)', () => {
+    render(<SiteFooter lang="ja" />);
+    const nav = screen.getByRole('navigation', { name: '言語' });
+    const links = within(nav).getAllByRole('link');
+    expect(links.map((a) => a.getAttribute('hreflang'))).toEqual(['ko', 'ja', 'en']);
+    expect(links[1]).toHaveAttribute('aria-current', 'true');
+  });
+
   it('에코 링크는 없다', () => {
     const { container } = render(<SiteFooter lang="ko" />);
     expect(container.innerHTML).not.toContain('/echo');

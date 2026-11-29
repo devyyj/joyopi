@@ -6,6 +6,7 @@ import { getDictionary } from '@/app/_i18n/dictionary';
 import ExternalLink from '@/app/components/external-link';
 import FeedbackButton from '@/app/components/feedback/feedback-dialog';
 import { feedbackTargets } from '@/app/components/feedback/targets';
+import { bandButton, bandYellow } from '@/app/components/tile-style';
 import { CONTACT_EMAIL } from '../_lib/business-info';
 import { getApps } from '../_lib/apps';
 import { appTheme } from '../_lib/app-theme';
@@ -61,7 +62,7 @@ export default function DocPage({ doc, pageLang = doc.lang, slug, path }: DocPag
   const c = app ? appTheme(app.slug) : null;
 
   return (
-    <article className="mx-auto flex w-full max-w-[1160px] flex-col gap-4 px-4 pb-14 pt-2">
+    <article className="mx-auto flex w-full max-w-[1160px] flex-col gap-4 px-4 pb-14 pt-4 lg:gap-5">
       <LegacyHashRedirect lang={pageLang} />
       {app ? (
         <nav aria-label={pageDict.apps.breadcrumb} className="px-1.5 text-sm text-muted">
@@ -83,7 +84,7 @@ export default function DocPage({ doc, pageLang = doc.lang, slug, path }: DocPag
 
       <section id={doc.lang} lang={doc.lang} className="flex scroll-mt-20 flex-col gap-4">
         <header
-          className={`flex flex-wrap items-center gap-5 rounded-[36px] px-6 py-7 sm:px-10 sm:py-8 ${c ? `${c.tile} ${c.text}` : 'bg-card text-card-foreground'}`}
+          className={`m-hero flex flex-wrap items-center gap-5 rounded-[28px] px-6 py-7 sm:px-10 sm:py-8 ${c ? `${c.tile} ${c.text}` : 'bg-card text-card-foreground'}`}
         >
           {app ? <Image src={app.icon} alt="" width={76} height={76} className="h-16 w-16 rounded-[18px] shadow-[0_6px_16px_rgba(27,27,27,.15)] sm:h-[76px] sm:w-[76px] sm:rounded-[20px]" /> : null}
           <div className="min-w-0 flex-[1_1_320px]">
@@ -99,7 +100,7 @@ export default function DocPage({ doc, pageLang = doc.lang, slug, path }: DocPag
                     <Link
                       href={l.href}
                       aria-current={current ? 'page' : undefined}
-                      className={`inline-flex min-h-11 items-center rounded-full px-4 text-sm ${current ? 'bg-[#1B1B1B] text-[#F5F2EA]' : app.slug === 'rockgazing' ? 'bg-white/15' : 'bg-white text-[#1B1B1B]'}`}
+                      className={`m-btn inline-flex min-h-11 items-center rounded-full px-4 text-sm ${current ? c?.button : c?.chip}`}
                     >
                       {l.label}
                     </Link>
@@ -117,7 +118,7 @@ export default function DocPage({ doc, pageLang = doc.lang, slug, path }: DocPag
               {doc.sections.map((s, i) => (
                 <li key={s.id}>
                   <a href={`#${doc.lang}-${s.id}`} className="flex min-h-10 items-center gap-2.5 rounded-xl px-3 py-1.5 hover:bg-background">
-                    <span aria-hidden="true" className="font-brand text-[13px] font-extrabold text-[#B8440A] dark:text-[#FF8A3D]">
+                    <span aria-hidden="true" className="font-brand text-[13px] font-extrabold tabular-nums text-[#B8440A] dark:text-[#FF8A3D]">
                       {String(i + 1).padStart(2, '0')}
                     </span>
                     <span>{s.heading}</span>
@@ -134,7 +135,7 @@ export default function DocPage({ doc, pageLang = doc.lang, slug, path }: DocPag
             {doc.lead && <div className={`rounded-[28px] bg-card px-6 py-5 text-card-foreground sm:px-7 ${PROSE} [&>*:first-child]:mt-0`}>{doc.lead}</div>}
 
             {doc.notice && (
-              <div role="note" className={`rounded-[28px] bg-[#FFF4EC] px-6 py-5 font-medium text-[#1B1B1B] sm:px-7 ${PROSE} [&>*:first-child]:mt-0`}>
+              <div role="note" className={`rounded-[28px] bg-[#FFF4EC] px-6 py-5 font-medium text-[#1B1B1B] sm:px-7 dark:bg-[#2B1F18] dark:text-[#F5F2EA] ${PROSE} [&>*:first-child]:mt-0`}>
                 {doc.notice}
               </div>
             )}
@@ -146,10 +147,10 @@ export default function DocPage({ doc, pageLang = doc.lang, slug, path }: DocPag
               </section>
             ))}
 
-            <section className="flex flex-wrap items-center justify-between gap-3 rounded-[28px] bg-[#FFE8A3] px-6 py-5 text-[#1B1B1B] sm:px-7">
+            <section className={`flex flex-wrap items-center justify-between gap-3 rounded-[28px] px-6 py-5 sm:px-7 ${bandYellow}`}>
               <h2 className="font-display text-xl">{t.contact}</h2>
               <div className="flex flex-wrap items-center gap-2">
-                <FeedbackButton lang={pageLang} apps={feedbackTargets(apps)} className="inline-flex min-h-11 cursor-pointer items-center rounded-full bg-[#1B1B1B] px-5 text-[15px] text-[#F5F2EA]">
+                <FeedbackButton lang={pageLang} apps={feedbackTargets(apps)} className={bandButton}>
                   {pageDict.feedback.title}
                 </FeedbackButton>
                 <ExternalLink href={`mailto:${CONTACT_EMAIL}`} lang={doc.lang} className="min-h-11 px-3 text-[15px] underline-offset-4 hover:underline">

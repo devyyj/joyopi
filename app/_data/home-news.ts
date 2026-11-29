@@ -34,12 +34,19 @@ export function getAppNews(slug: string, lang: Lang): AppNews[] {
       date: n.date,
       kind: n.kind ?? 'update',
       title: n.title[lang] ?? n.title.ko ?? '',
-      lines: (n.body?.[lang] ?? n.body?.ko ?? '')
-        .split('\n')
-        .map((l) => l.replace(/^-\s*/, '').trim())
-        .filter(Boolean),
+      lines: bodyLines(n, lang),
     }));
 }
+
+/** 본문을 줄 목록으로(줄머리 「- 」 뗌). 그 언어 본문이 없으면 한국어 */
+const bodyLines = (n: AppNewsItem, lang: Lang): string[] =>
+  (n.body?.[lang] ?? n.body?.ko ?? '')
+    .split('\n')
+    .map((l) => l.replace(/^-\s*/, '').trim())
+    .filter(Boolean);
+
+/** 사이트 소식 본문의 첫 문장 */
+const firstSentence = (text: string): string => text.split(/(?<=[.!?。])\s+/)[0] ?? '';
 
 const APP_NEWS: Record<string, AppNewsItem[]> = { rockgazing, agirok, ssamkejul, likeloop };
 
@@ -50,6 +57,8 @@ export interface HomeNewsItem {
   href: string;
   /** 링크한 페이지가 한국어뿐이면 'ko' */
   hrefLang?: Lang;
+  /** 바뀐 점 한 줄: 앱 글은 본문 첫 줄, 사이트 소식은 첫 문장 */
+  summary: string;
 }
 
 /**
@@ -62,11 +71,11 @@ export function getHomeNews(lang: Lang, limit = 3): HomeNewsItem[] {
     for (const n of APP_NEWS[app.slug] ?? []) {
       const title = n.title[lang] ?? n.title.ko;
       if (!title) continue;
-      items.push({ key: `${app.slug}-${n.id}`, date: n.date, title: `${app.name} · ${title}`, href: app.href });
+      items.push({ key: `${app.slug}-${n.id}`, date: n.date, title: `${app.name} · ${title}`, href: app.href, summary: bodyLines(n, lang)[0] ?? '' });
     }
   }
   if (lang === 'ko') {
-    for (const n of getNews()) items.push({ key: `site-${n.date}-${n.title}`, date: n.date, title: n.title, href: '/news' });
+    for (const n of getNews()) items.push({ key: `site-${n.date}-${n.title}`, date: n.date, title: n.title, href: '/news', summary: firstSentence(n.body) });
   }
   return items.sort((a, b) => b.date.localeCompare(a.date)).slice(0, limit);
 }

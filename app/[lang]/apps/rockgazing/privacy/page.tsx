@@ -19,7 +19,7 @@ const mail = <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>;
 
 const ko: DocLocale = {
   lang: 'ko',
-  title: '돌멍타임 개인정보 처리방침',
+  title: '돌멍타임 개인정보처리방침',
   lead: (
     <p>
       Rockgazing(한국 스토어 이름 「돌멍타임」, 이하 ‘앱’)은 {BUSINESS_INFO.nameKo}({BUSINESS_INFO.nameEn}, 이하 ‘개발자’)가
@@ -1179,7 +1179,7 @@ const ja: DocLocale = {
 
 const DOCS = { ko, en, ja };
 const DESCRIPTIONS = {
-  ko: 'Rockgazing(돌멍타임 / 石の子守り) 개인정보 처리방침',
+  ko: 'Rockgazing(돌멍타임 / 石の子守り) 개인정보처리방침',
   en: 'Rockgazing (돌멍타임 / 石の子守り) Privacy Policy',
   ja: '石の子守り（Rockgazing / 돌멍타임）プライバシーポリシー',
 };

@@ -120,10 +120,25 @@ describe('홈', () => {
       ]),
     );
     expect(container.textContent).toContain('곧 나와요');
-    // 스토어·유튜브·인프런처럼 사이트 밖으로 나가는 버튼은 새 창 + 접근 이름 끝 안내
-    const store = screen.getAllByRole('link', { name: '받으러 가기(새 창에서 열려요)' });
+    // 앱 묶음은 h2 「앱」, 앱 이름은 그 아래 h3 (2026-11-29 홈 개편)
+    expect(screen.getByRole('heading', { level: 2, name: '앱' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 3, name: '돌멍타임' })).toBeInTheDocument();
+    // 스토어·유튜브·인프런처럼 사이트 밖으로 나가는 버튼은 새 창 + 접근 이름 끝 안내. 스토어 버튼은 앱 이름으로 구분한다
+    const store = screen.getAllByRole('link', { name: /받으러 가기\(새 창에서 열려요\)$/ });
     expect(store.length).toBe(3);
     expect(store.every((a) => a.getAttribute('target') === '_blank')).toBe(true);
+    expect(screen.getByRole('link', { name: '돌멍타임 받으러 가기(새 창에서 열려요)' })).toBeInTheDocument();
+    // 받은 앱 사용자를 위해 출시 앱마다 지원·처리방침으로 바로 간다. 앱 이름 링크와 같은 곳인 「자세히 보기」는 없다
+    expect(hrefs()).toEqual(expect.arrayContaining(['/ko/apps/rockgazing/support', '/ko/apps/rockgazing/privacy', '/ko/apps/ssamkejul/support']));
+    expect(container.textContent).not.toContain('자세히 보기');
+    // 인사의 장부 통계: 출시 앱·준비 중·강의·수강생. 「만드는 사람」은 뺐다
+    const stats = container.querySelector('dl');
+    expect(stats?.textContent).toMatch(/만든 앱\s*3/);
+    expect(stats?.textContent).toMatch(/준비 중\s*1/);
+    expect(stats?.textContent).toMatch(/수강생\s*195/);
+    expect(container.textContent).not.toContain('만드는 사람');
+    // 헤더 「영상·강의」가 가리키는 묶음
+    expect(container.querySelector('#media')).not.toBeNull();
     expect(screen.getByRole('link', { name: '채널 보기(새 창에서 열려요)' })).toHaveAttribute('target', '_blank');
     // 유튜브: 채널·최근 영상·쇼츠
     expect(hrefs()).toEqual(
@@ -139,6 +154,7 @@ describe('홈', () => {
     // 의견 보내기는 로그인 없이 창으로, 긴 문의는 메일
     expect(screen.getByRole('button', { name: '의견 보내기' })).toBeInTheDocument();
     expect(hasMailLink()).toBe(true);
+    expect(container.textContent).toContain('같이 일하자는 제안은 메일로 보내 주세요');
     expect(hrefs()).not.toContain('/board');
     expect(container.innerHTML).not.toContain('/echo');
   });

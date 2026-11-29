@@ -227,12 +227,13 @@ export default async function Home({ params }: LangParams) {
           {youtube && youtube.shorts.length > 0 ? (
             <>
               <h3 className="mt-1 text-sm font-bold">{t.latestShorts}</h3>
-              <ul className="grid grid-cols-3 gap-2.5">
+              {/* 좁은 화면에서는 가로로 넘긴다(다음 쇼츠가 조금 보이게). 넓으면 세 칸. relative: 안의 sr-only(절대 위치)가 스크롤 상자 밖으로 새어 페이지를 넓히지 않게 */}
+              <ul className="relative -mx-6 flex snap-x snap-mandatory gap-2.5 overflow-x-auto px-6 pb-1 sm:mx-0 sm:grid sm:grid-cols-3 sm:overflow-visible sm:px-0 sm:pb-0">
                 {youtube.shorts.map((v) => (
-                  <li key={v.id}>
+                  <li key={v.id} className="w-[42%] shrink-0 snap-start sm:w-auto">
                     <a href={v.url} target="_blank" rel="noopener noreferrer" className="group block">
                       <span className="relative block aspect-[9/14] overflow-hidden rounded-2xl bg-[#3A2A20]">
-                        <Image src={v.thumbnail} alt="" fill sizes="(min-width: 1024px) 190px, 30vw" className="object-cover transition-transform group-hover:scale-105" />
+                        <Image src={v.thumbnail} alt="" fill sizes="(min-width: 1024px) 190px, (min-width: 640px) 30vw, 42vw" className="object-cover transition-transform group-hover:scale-105" />
                       </span>
                       <span className="mt-1.5 line-clamp-2 block text-[13px] leading-snug">
                         {v.title} <NewWindowIcon className="h-[0.85em] w-[0.85em] align-[-0.05em]" />
@@ -276,7 +277,6 @@ export default async function Home({ params }: LangParams) {
               </li>
             ))}
           </ul>
-          {inflearn ? <p className="text-[12px] text-[#2F4F42] dark:text-[#A9C7B9]">{t.statsDaily}</p> : null}
         </section>
 
         {/* 새 소식 */}
@@ -296,6 +296,7 @@ export default async function Home({ params }: LangParams) {
                 <Link href={n.href} className="m-link text-[16px]">
                   {n.title}
                 </Link>
+                {n.summary ? <p className="mt-0.5 line-clamp-1 text-[14px] text-muted">{n.summary}</p> : null}
               </li>
             ))}
           </ul>

@@ -309,11 +309,11 @@ describe('에코', () => {
 describe('돌멍타임(Rockgazing) 문서 — 언어별 페이지는 그 언어 하나만', () => {
   it('개인정보 처리방침(ko): 제목, 필수 항목, 문의 메일. 다른 언어 구역은 없다', async () => {
     const { container } = await renderPage(RockgazingPrivacy, 'ko');
-    expect((await meta(rockgazingPrivacyMeta, 'ko')).title).toBe('돌멍타임 개인정보 처리방침');
+    expect((await meta(rockgazingPrivacyMeta, 'ko')).title).toBe('돌멍타임 개인정보처리방침');
     expect(container.querySelector('section#ko')).toHaveAttribute('lang', 'ko');
     expect(container.querySelector('section#en')).toBeNull();
     expect(container.querySelector('section#ja')).toBeNull();
-    expect(screen.getByRole('heading', { level: 1, name: '돌멍타임 개인정보 처리방침' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 1, name: '돌멍타임 개인정보처리방침' })).toBeInTheDocument();
     expect(hasMailLink()).toBe(true);
     const text = container.textContent ?? '';
     // 1.0.0 동작: 분석·오류 수집(PostHog, 독일 저장)과 실제 날씨(위치, Apple WeatherKit)

@@ -94,7 +94,7 @@ const SOURCES: AppSource[] = [
           { label: '언어', value: '한국어, English, 日本語' },
           { label: '가격', value: '무료 (앱 내 구입 있음)' },
         ],
-        pageLabels: { privacy: '개인정보 처리방침', support: '지원' },
+        pageLabels: { privacy: '개인정보처리방침', support: '지원' },
       },
       ja: {
         name: '石の子守り',

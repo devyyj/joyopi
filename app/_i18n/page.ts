@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { LANGS, isLang, localePath, type Lang } from './config';
+import { FALLBACK_LANG, LANGS, isLang, localePath, type Lang } from './config';
 
 /** `app/[lang]/…` 페이지·레이아웃이 받는 params */
 export interface LangParams {
@@ -16,7 +16,8 @@ export const resolveLang = async (params: LangParams['params']): Promise<Lang> =
 
 /**
  * 언어별 페이지의 메타데이터. canonical은 지금 언어 주소, hreflang 대체 주소는 세 언어,
- * x-default는 언어 없는 주소(브라우저 언어로 보내 주는 주소)다.
+ * x-default는 기본 언어(한국어) 주소다. 언어 없는 예전 주소는 307 리다이렉트라 x-default로 쓰면
+ * Google이 그 주소를 표준으로 골라 언어별 페이지가 「중복 페이지」로 빠진다(Search Console 2026-11-29).
  */
 export const localizedMetadata = (
   lang: Lang,
@@ -29,7 +30,7 @@ export const localizedMetadata = (
     canonical: localePath(lang, path),
     languages: {
       ...Object.fromEntries(LANGS.map((l) => [l, localePath(l, path)])),
-      'x-default': path,
+      'x-default': localePath(FALLBACK_LANG, path),
     },
   },
 });

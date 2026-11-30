@@ -86,7 +86,7 @@ describe('hreflang 대체 주소', () => {
     ['/apps/agirok/terms', agirokTermsMeta],
   ];
 
-  it.each(cases)('%s: canonical은 지금 언어, 대체 주소는 ko·ja·en과 x-default(언어 없는 주소)', async (path, fn) => {
+  it.each(cases)('%s: canonical은 지금 언어, 대체 주소는 ko·ja·en과 x-default(기본 언어 한국어 주소, 리다이렉트 주소 아님)', async (path, fn) => {
     const m = await meta(fn, 'ja');
     const suffix = path === '/' ? '' : path;
     expect(m.alternates?.canonical).toBe(`/ja${suffix}`);
@@ -94,7 +94,7 @@ describe('hreflang 대체 주소', () => {
       ko: `/ko${suffix}`,
       ja: `/ja${suffix}`,
       en: `/en${suffix}`,
-      'x-default': path,
+      'x-default': `/ko${suffix}`,
     });
   });
 });

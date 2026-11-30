@@ -4,8 +4,8 @@
 export const LANGS = ['ko', 'ja', 'en'] as const;
 export type Lang = (typeof LANGS)[number];
 
-/** 한국어·일본어가 아닌 브라우저는 영어로 보낸다 */
-export const FALLBACK_LANG: Lang = 'en';
+/** 사이트 기본 언어. ko·ja·en을 하나도 고르지 않은 브라우저(헤더 없는 검색 로봇 포함)와 hreflang x-default가 쓴다(2026-11-30 결정) */
+export const FALLBACK_LANG: Lang = 'ko';
 
 /** 언어 전환 링크에 그 언어 자신의 이름으로 적는다 */
 export const LANG_NAMES: Record<Lang, string> = { ko: '한국어', ja: '日本語', en: 'English' };
@@ -46,13 +46,18 @@ export const LEGACY_PATHS = [
   '/apps/mudang/privacy',
   '/apps/mudang/support',
   '/apps/mudang/terms',
+  '/apps/ssamkejul',
+  '/apps/ssamkejul/privacy',
+  '/apps/ssamkejul/support',
+  '/apps/ssamkejul/delete-account',
+  '/apps/ssamkejul/terms',
 ] as const;
 
 export const isLegacyPath = (pathname: string): boolean => (LEGACY_PATHS as readonly string[]).includes(pathname);
 
 /**
  * `Accept-Language`에서 사이트 언어를 고른다. 선호도(q)가 높은 순서로 보고 ko·ja·en 중 처음 나오는 것을 쓴다.
- * 셋 다 없으면 영어. 예) `fr-FR,ja;q=0.8` → ja, `fr` → en, `ko-KR` → ko
+ * 셋 다 없으면 기본 언어(한국어). 예) `fr-FR,ja;q=0.8` → ja, `fr` → ko, `en-US` → en
  */
 export const pickLang = (acceptLanguage: string | null | undefined): Lang => {
   if (!acceptLanguage) return FALLBACK_LANG;

@@ -14,7 +14,7 @@ const LANG_HEADERS = [
   ['ko-KR,ko;q=0.9,en;q=0.8', 'ko'],
   ['ja-JP,ja;q=0.9', 'ja'],
   ['en-US,en;q=0.9', 'en'],
-  ['fr-FR,fr;q=0.9', 'en'],
+  ['fr-FR,fr;q=0.9', 'ko'],
 ] as const;
 
 describe('proxy (언어 없는 예전 주소 → /{lang}/…)', () => {
@@ -28,9 +28,9 @@ describe('proxy (언어 없는 예전 주소 → /{lang}/…)', () => {
     expect(res.headers.get('vary')).toContain('Accept-Language');
   });
 
-  it('Accept-Language가 없으면 영어', () => {
+  it('Accept-Language가 없으면 기본 언어(한국어)', () => {
     const res = proxy(request('/apps/agirok/support'));
-    expect(new URL(res.headers.get('location') ?? '').pathname).toBe('/en/apps/agirok/support');
+    expect(new URL(res.headers.get('location') ?? '').pathname).toBe('/ko/apps/agirok/support');
   });
 
   it('쿼리 문자열은 그대로 넘긴다', () => {

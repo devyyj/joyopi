@@ -39,5 +39,10 @@ export const config = {
   '/apps/mudang/privacy',
   '/apps/mudang/support',
   '/apps/mudang/terms',
+  '/apps/ssamkejul',
+  '/apps/ssamkejul/privacy',
+  '/apps/ssamkejul/support',
+  '/apps/ssamkejul/delete-account',
+  '/apps/ssamkejul/terms',
   ],
 };

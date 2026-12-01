@@ -1,1 +1,16 @@
-[]
+[
+  {
+    "id": "update-1.0.0",
+    "date": "2026-12-01",
+    "kind": "update",
+    "version": "1.0.0",
+    "title": {
+      "ko": "신당 문을 열었어요",
+      "en": "The shrine is open"
+    },
+    "body": {
+      "ko": "- 손님을 살피고, 묻고, 숨은 사정을 맞혀 보세요.\n- 사연 31편, 인생 결말과 회귀, 밤 사건이 기다려요.\n- 광고·앱 내 구매 없이, 인터넷 없이도 플레이할 수 있어요.",
+      "en": "- Observe your clients, ask questions and uncover what they won't say.\n- 31 stories, life endings with rebirth, and night events await.\n- No ads, no in-app purchases, and it plays offline."
+    }
+  }
+]

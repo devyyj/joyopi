@@ -344,6 +344,78 @@ const SOURCES: AppSource[] = [
       },
     },
   },
+  {
+    slug: 'mudang',
+    icon: '/apps/mudang/icon.png',
+    // 스토어 스크린샷(mudang design/store/ko)을 줄인 것. 앱이 한국어뿐이라 모든 언어가 이 화면을 쓴다
+    screens: {
+      ko: ['/apps/mudang/screens/ko-observe.jpg', '/apps/mudang/screens/ko-deduce.jpg', '/apps/mudang/screens/ko-result.jpg'],
+    },
+    // 2026-12-01 iOS 1.0.0 출시. 한국에서만 팔아서 어느 언어 페이지든 한국 스토어로 보낸다(다른 나라 스토어는 빈 화면)
+    appStore: { id: '6838665423', country: { ko: 'kr', ja: 'kr', en: 'kr' } },
+    googlePlayUrl: 'https://play.google.com/store/apps/details?id=com.joyopi.mudang',
+    pages: [
+      { key: 'privacy', path: '/apps/mudang/privacy' },
+      { key: 'support', path: '/apps/mudang/support' },
+      { key: 'terms', path: '/apps/mudang/terms' },
+    ],
+    text: {
+      ko: {
+        name: '신내림 받은 김대리',
+        altNames: ['Shaman Kim'],
+        description: '손님의 사정을 맞히는 무당 이야기 게임',
+        features: [
+          '회의 중 쓰러진 7년 차 김대리가 신내림을 받고 망원동 반지하 1.5평 신당을 엽니다. 점을 봐 주는 앱이 아니라 김대리의 인생을 따라가는 이야기 게임입니다(픽션이며 실제 점술·종교 행위가 아닙니다).',
+          '손님의 손톱 끝, 주머니 속 쪽지, 휴대폰 화면을 살피고, 신기가 허락하는 만큼 물어 숨은 사정을 맞힙니다. 며칠 뒤 손님에게서 결과 메시지가 옵니다.',
+          '웃기고, 가끔 오싹하고, 뭉클한 동네 사람들의 사연 31편. 인생 결말을 보면 유산을 골라 다시 시작하고, 전생에 본 손님은 기억이 남습니다.',
+          '부적 그리기·엽전 던지기, 밤 사건, 시장 2층으로 이사, 신당 꾸미기. 광고·앱 내 구매가 없고, 인터넷 없이 플레이합니다.',
+        ],
+        facts: [
+          { label: '기기', value: 'iPhone, Android' },
+          { label: '언어', value: '한국어' },
+          { label: '판매 국가', value: '한국' },
+          { label: '가격', value: '₩4,400 (광고·앱 내 구매 없음)' },
+        ],
+        pageLabels: { privacy: '개인정보 처리방침', support: '지원', terms: '이용약관' },
+      },
+      ja: {
+        name: '神降ろしのキム代理',
+        altNames: ['신내림 받은 김대리', 'Shaman Kim'],
+        description: '依頼人の事情を当てる、巫女の物語ゲーム（韓国語のみ・韓国で配信）',
+        features: [
+          '会議中に倒れた会社員キム代理が神降ろしを受け、ソウル・望遠洞の半地下1.5坪の神堂を開きます。占いアプリではなく物語ゲームです（フィクションであり、実際の占いや宗教行為ではありません）。',
+          '依頼人の爪先、ポケットのメモ、スマホの画面を観察し、限られた神気で質問して、隠れた事情を当てます。数日後、依頼人から結果のメッセージが届きます。',
+          '笑えて、ときどきぞっとして、胸にしみる31の物語。人生のエンディングを迎えると、遺産を選んで最初からやり直せます。',
+          'お札描き・銭投げ、夜の事件、神堂の飾りつけ。広告・アプリ内課金はなく、オフラインで遊べます。',
+        ],
+        facts: [
+          { label: '端末', value: 'iPhone、Android' },
+          { label: '言語', value: '韓国語のみ' },
+          { label: '配信国', value: '韓国のみ' },
+          { label: '価格', value: '₩4,400（広告・アプリ内課金なし）' },
+        ],
+        pageLabels: { privacy: 'プライバシーポリシー', support: 'サポート', terms: '利用規約' },
+      },
+      en: {
+        name: 'Shaman Kim',
+        altNames: ['신내림 받은 김대리'],
+        description: 'A story game about a shaman who reads her clients (Korean only, sold in Korea)',
+        features: [
+          "After collapsing in a meeting, office worker Kim becomes a shaman and opens a tiny basement shrine in Seoul's Mangwon-dong. It's a story game, not a fortune-telling app (fiction, not real divination or religious practice).",
+          "Observe clients' fingertips, the notes in their pockets and their phone screens, ask as many questions as your spirit energy allows, and uncover what they won't say. Their messages arrive days later.",
+          '31 funny, sometimes spooky, often touching neighborhood stories. Reach a life ending, choose a legacy and start over.',
+          'Talisman drawing, coin tossing, night events and shrine decorating. No ads, no in-app purchases, and it plays offline.',
+        ],
+        facts: [
+          { label: 'Devices', value: 'iPhone, Android' },
+          { label: 'Languages', value: 'Korean only' },
+          { label: 'Available in', value: 'South Korea only' },
+          { label: 'Price', value: '₩4,400 (no ads or in-app purchases)' },
+        ],
+        pageLabels: { privacy: 'Privacy Policy', support: 'Support', terms: 'Terms of Use' },
+      },
+    },
+  },
 ];
 
 const toEntry = (source: AppSource, lang: Lang): AppEntry => {

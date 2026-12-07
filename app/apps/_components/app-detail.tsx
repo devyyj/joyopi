@@ -54,6 +54,11 @@ export default function AppDetail({ app, lang }: { app: AppEntry; lang: Lang }) 
                 {t.getAppLong}
               </ExternalLink>
             ) : null}
+            {app.googlePlayUrl ? (
+              <ExternalLink href={app.googlePlayUrl} lang={lang} className={`${pill} ${c.button}`}>
+                {t.getOnGooglePlay}
+              </ExternalLink>
+            ) : null}
             {support ? (
               <Link href={support.href} className={`${pill} text-[15px] ${c.outline}`}>
                 {t.supportFaq}

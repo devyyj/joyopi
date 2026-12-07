@@ -17,6 +17,10 @@ const nextConfig: NextConfig = {
       { source: '/board', destination: '/support', permanent: true },
       { source: '/board/:path*', destination: '/support', permanent: true },
       { source: '/profile', destination: '/support', permanent: true },
+      // Googlebot이 Next.js 스크립트 속 기호를 주소로 잘못 읽어 `/$`·`/&`를 크롤링한다.
+      // 404로 두면 Search Console 「찾을 수 없음(404)」 검증이 계속 실패해 홈으로 보낸다(2026-12-07).
+      { source: '/\\$', destination: '/', permanent: true },
+      { source: '/&', destination: '/', permanent: true },
     ];
   },
 };

@@ -9,6 +9,7 @@ import Home, { generateMetadata as homeMeta } from './page';
 import AppsIndex, { generateMetadata as appsMeta } from './apps/page';
 import RockgazingPage, { generateMetadata as rockgazingMeta } from './apps/rockgazing/page';
 import AgirokPage, { generateMetadata as agirokMeta } from './apps/agirok/page';
+import MudangPage, { generateMetadata as mudangMeta } from './apps/mudang/page';
 import RockgazingPrivacy, { generateMetadata as rockgazingPrivacyMeta } from './apps/rockgazing/privacy/page';
 import RockgazingSupport, { generateMetadata as rockgazingSupportMeta } from './apps/rockgazing/support/page';
 import AgirokPrivacy, { generateMetadata as agirokPrivacyMeta } from './apps/agirok/privacy/page';
@@ -100,14 +101,14 @@ describe('hreflang 대체 주소', () => {
 });
 
 describe('홈', () => {
-  it('한국어: 사람 소개, 앱 4개(스토어·소개 링크), 유튜브·인프런, 새 소식, 의견 보내기·메일', async () => {
+  it('한국어: 사람 소개, 앱 5개(스토어·소개 링크), 유튜브·인프런, 새 소식, 의견 보내기·메일', async () => {
     const { container } = await renderPage(Home, 'ko');
     // 조요피는 회사가 아니라 사람(온라인 활동명)으로 소개한다
     const h1 = screen.getByRole('heading', { level: 1 }).textContent;
     expect(h1).toContain('조요피');
     expect(h1).toContain('오늘도 뭔가 만드는 중');
     expect(container.textContent).not.toMatch(/개발사|회사/);
-    for (const name of ['돌멍타임', '쌤케줄', '아기록', 'LikeLoop']) {
+    for (const name of ['돌멍타임', '쌤케줄', '아기록', 'LikeLoop', '신내림 받은 김대리']) {
       expect(screen.getByRole('heading', { name })).toBeInTheDocument();
     }
     // 출시한 앱은 App Store로, 아직인 앱은 상태 배지와 소개 페이지로
@@ -125,7 +126,7 @@ describe('홈', () => {
     expect(screen.getByRole('heading', { level: 3, name: '돌멍타임' })).toBeInTheDocument();
     // 스토어·유튜브·인프런처럼 사이트 밖으로 나가는 버튼은 새 창 + 접근 이름 끝 안내. 스토어 버튼은 앱 이름으로 구분한다
     const store = screen.getAllByRole('link', { name: /받으러 가기\(새 창에서 열려요\)$/ });
-    expect(store.length).toBe(3);
+    expect(store.length).toBe(4);
     expect(store.every((a) => a.getAttribute('target') === '_blank')).toBe(true);
     expect(screen.getByRole('link', { name: '돌멍타임 받으러 가기(새 창에서 열려요)' })).toBeInTheDocument();
     // 받은 앱 사용자를 위해 출시 앱마다 지원·처리방침으로 바로 간다. 앱 이름 링크와 같은 곳인 「자세히 보기」는 없다
@@ -133,7 +134,7 @@ describe('홈', () => {
     expect(container.textContent).not.toContain('자세히 보기');
     // 인사의 장부 통계: 출시 앱·준비 중·강의·수강생. 「만드는 사람」은 뺐다
     const stats = container.querySelector('dl');
-    expect(stats?.textContent).toMatch(/만든 앱\s*3/);
+    expect(stats?.textContent).toMatch(/만든 앱\s*4/);
     expect(stats?.textContent).toMatch(/준비 중\s*1/);
     expect(stats?.textContent).toMatch(/수강생\s*195/);
     expect(container.textContent).not.toContain('만드는 사람');
@@ -149,7 +150,7 @@ describe('홈', () => {
     expect(container.textContent).toContain('수강생 195명 · 평점 5.0 · 수강평 22개');
     expect(hrefs()).toEqual(expect.arrayContaining(['https://www.inflearn.com/ko/users/1167019/@joyopi', 'https://www.inflearn.com/ko/course/distributed-transact-1']));
     // 새 소식: 앱 새 소식(앱 이름 붙여)과 사이트 소식
-    expect(container.textContent).toContain('쌤케줄 · 1.1.1 업데이트');
+    expect(container.textContent).toContain('신내림 받은 김대리 · 손님이 또렷하게 보여요');
     expect(hrefs()).toContain('/news');
     // 의견 보내기는 로그인 없이 창으로, 긴 문의는 메일
     expect(screen.getByRole('button', { name: '의견 보내기' })).toBeInTheDocument();
@@ -208,7 +209,7 @@ describe('앱 (제품)', () => {
     expect(screen.getByRole('link', { name: '아기록 지원' })).toHaveAttribute('href', '/ko/apps/agirok/support');
     expect(document.body.textContent).not.toContain('자세히 보기');
     // 머리 칸 숫자: 낭독은 그 언어 문장으로
-    expect(screen.getByRole('list', { name: '앱 수' }).textContent).toContain('전체 4');
+    expect(screen.getByRole('list', { name: '앱 수' }).textContent).toContain('전체 5');
   });
 
   it('돌멍타임(Rockgazing) 소개: 이름·특징·스토어 상태, 개인정보 처리방침·지원 링크', async () => {
@@ -241,6 +242,26 @@ describe('앱 (제품)', () => {
     expect((await meta(agirokMeta, 'en')).title).toBe('Agirok — JOYOPI');
     expect(screen.getByRole('heading', { level: 1, name: 'Agirok' })).toBeInTheDocument();
     expect(hrefs()).toEqual(expect.arrayContaining(['/en/apps/agirok/support']));
+  });
+
+  it('신내림 받은 김대리 소개: App Store·Google Play 버튼, 한국에서만 팔아 어느 언어든 한국 스토어로', async () => {
+    const ko = await renderPage(MudangPage, 'ko');
+    expect((await meta(mudangMeta, 'ko')).title).toBe('신내림 받은 김대리 — 조요피');
+    expect(screen.getByRole('heading', { level: 1, name: '신내림 받은 김대리' })).toBeInTheDocument();
+    expect(ko.container.textContent).toContain('₩4,400');
+    expect(screen.getByRole('link', { name: 'Google Play에서 받기(새 창에서 열려요)' })).toHaveAttribute(
+      'href',
+      'https://play.google.com/store/apps/details?id=com.joyopi.mudang',
+    );
+    expect(hrefs()).toEqual(
+      expect.arrayContaining(['https://apps.apple.com/kr/app/id6838665423', '/ko/apps/mudang/privacy', '/ko/apps/mudang/support', '/ko/apps/mudang/terms']),
+    );
+    ko.unmount();
+
+    await renderPage(MudangPage, 'en');
+    expect((await meta(mudangMeta, 'en')).title).toBe('Shaman Kim — JOYOPI');
+    expect(hrefs()).toContain('https://apps.apple.com/kr/app/id6838665423');
+    expect(hrefs()).not.toContain('https://apps.apple.com/us/app/id6838665423');
   });
 });
 

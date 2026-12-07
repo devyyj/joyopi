@@ -6,6 +6,7 @@ import rockgazing from '@/public/apps/rockgazing/news.json';
 import agirok from '@/public/apps/agirok/news.json';
 import ssamkejul from '@/public/apps/ssamkejul/news.json';
 import likeloop from '@/public/apps/likeloop/news.json';
+import mudang from '@/public/apps/mudang/news.json';
 
 interface AppNewsItem {
   id: string;
@@ -48,7 +49,7 @@ const bodyLines = (n: AppNewsItem, lang: Lang): string[] =>
 /** 사이트 소식 본문의 첫 문장 */
 const firstSentence = (text: string): string => text.split(/(?<=[.!?。])\s+/)[0] ?? '';
 
-const APP_NEWS: Record<string, AppNewsItem[]> = { rockgazing, agirok, ssamkejul, likeloop };
+const APP_NEWS: Record<string, AppNewsItem[]> = { rockgazing, agirok, ssamkejul, likeloop, mudang };
 
 export interface HomeNewsItem {
   key: string;

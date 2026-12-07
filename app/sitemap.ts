@@ -23,6 +23,7 @@ export const LOCALIZED_PATHS = [
   '/apps/likeloop/support',
   '/apps/likeloop/delete-account',
   '/apps/likeloop/terms',
+  '/apps/mudang',
   '/apps/mudang/privacy',
   '/apps/mudang/support',
   '/apps/mudang/terms',

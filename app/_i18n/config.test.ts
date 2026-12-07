@@ -33,8 +33,8 @@ describe('주소 규칙', () => {
     expect(splitLocalePath('/')).toBeNull();
   });
 
-  it('스토어·앱에 등록한 23개 주소만 예전 주소로 본다', () => {
-    expect(LEGACY_PATHS).toHaveLength(23); // 돌보기 3·아기록 5·LikeLoop 5·무당 3·쌤케줄 5와 /·/apps
+  it('스토어·앱에 등록한 24개 주소만 예전 주소로 본다', () => {
+    expect(LEGACY_PATHS).toHaveLength(24); // 돌보기 3·아기록 5·LikeLoop 5·김대리 4·쌤케줄 5와 /·/apps
     for (const path of ['/echo', '/news', '/about', '/policies', '/support', '/app-ads.txt', '/ko/apps', '/apps/unknown']) {
       expect(isLegacyPath(path)).toBe(false);
     }

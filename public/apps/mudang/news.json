@@ -1,5 +1,19 @@
 [
   {
+    "id": "update-1.0.1",
+    "date": "2026-12-07",
+    "kind": "update",
+    "version": "1.0.1",
+    "title": {
+      "ko": "손님이 또렷하게 보여요",
+      "en": "Clearer clients"
+    },
+    "body": {
+      "ko": "- 짧은 상담에서 손님이 떠 있는 것처럼 보이던 문제를 고쳤어요.\n- 손님이 더 크고 또렷하게 보여요.\n- 작은 화면에서 손님 머리가 가려지던 문제를 고쳤어요.",
+      "en": "- Fixed clients looking like they were floating in short consultations.\n- Clients now appear larger and clearer.\n- Fixed clients' heads being cut off on small screens."
+    }
+  },
+  {
     "id": "update-1.0.0",
     "date": "2026-12-01",
     "kind": "update",

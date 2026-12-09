@@ -9,15 +9,19 @@ import type { FeedbackApp, FeedbackKind } from '@/utils/feedback/handle-feedback
 import type { FeedbackTarget } from './feedback-dialog';
 import { getDeviceId, sendFeedback, type SendResult } from './feedback-client';
 import { NewWindowIcon } from '../external-link';
+import { COURSE_TARGETS } from './course-targets';
 
 interface FeedbackPanelProps {
   lang: Lang;
   apps: FeedbackTarget[];
+  initial: FeedbackApp | null;
   open: boolean;
   onOpenChange: (open: boolean) => void;
 }
 
 const KINDS: FeedbackKind[] = ['bug', 'idea', 'other'];
+
+type Group = 'site' | 'apps' | 'courses';
 
 const chip = (on: boolean) =>
   `min-h-11 rounded-full border-2 px-4 text-sm transition-colors cursor-pointer ${
@@ -29,21 +33,32 @@ const chip = (on: boolean) =>
  * 로그인 없이 공통 의견 API로 보낸다. 실패하면 쓴 글을 지우지 않는다.
  * 버튼(feedback-dialog.tsx)을 처음 누를 때 불러오고, 그 뒤로는 닫아도 남아 있어 쓴 글이 유지된다.
  */
-export default function FeedbackPanel({ lang, apps, open, onOpenChange: setOpen }: FeedbackPanelProps) {
+export default function FeedbackPanel({ lang, apps, initial, open, onOpenChange: setOpen }: FeedbackPanelProps) {
   const t = getDictionary(lang).feedback;
-  const [target, setTarget] = useState<FeedbackApp>('joyopi');
+  const [target, setTarget] = useState<FeedbackApp>(initial ?? 'joyopi');
   const [kind, setKind] = useState<FeedbackKind | null>(null);
   const [message, setMessage] = useState('');
   const [email, setEmail] = useState('');
   const [sending, setSending] = useState(false);
   const [result, setResult] = useState<SendResult | null>(null);
 
-  const targets: FeedbackTarget[] = [{ app: 'joyopi', name: t.site }, ...apps];
+  // 1단계: 사이트 / 앱 / 강의(강의 자료는 한국어뿐). 2단계: 앱·강의를 고르면 그 안의 항목
+  const courses: FeedbackTarget[] = lang === 'ko' ? COURSE_TARGETS : [];
+  const groups: { id: Group; name: string; items: FeedbackTarget[] }[] = [
+    { id: 'site', name: t.site, items: [] },
+    ...(apps.length ? [{ id: 'apps' as const, name: t.groupApps, items: apps }] : []),
+    ...(courses.length ? [{ id: 'courses' as const, name: t.groupCourses, items: courses }] : []),
+  ];
+  const group = groups.find((g) => g.items.some((x) => x.app === target)) ?? groups[0];
+  const pickGroup = (g: (typeof groups)[number]) => {
+    if (g.id === group.id) return;
+    setTarget(g.items[0]?.app ?? 'joyopi');
+  };
   const ready = message.trim().length > 0 && !sending;
   const done = result === 'ok';
 
   const reset = () => {
-    setTarget('joyopi');
+    setTarget(initial ?? 'joyopi');
     setKind(null);
     setMessage('');
     setEmail('');
@@ -110,12 +125,21 @@ export default function FeedbackPanel({ lang, apps, open, onOpenChange: setOpen 
               <fieldset className="mt-5">
                 <legend className="mb-2 text-sm font-bold">{t.target}</legend>
                 <div className="flex flex-wrap gap-1.5">
-                  {targets.map((x) => (
-                    <button key={x.app} type="button" aria-pressed={target === x.app} onClick={() => setTarget(x.app)} className={chip(target === x.app)}>
-                      {x.name}
+                  {groups.map((g) => (
+                    <button key={g.id} type="button" aria-pressed={group.id === g.id} onClick={() => pickGroup(g)} className={chip(group.id === g.id)}>
+                      {g.name}
                     </button>
                   ))}
                 </div>
+                {group.items.length > 1 ? (
+                  <div role="group" aria-label={t.pickOne} className="mt-2.5 flex flex-wrap gap-1.5 rounded-2xl bg-[#F5F2EA] p-2">
+                    {group.items.map((x) => (
+                      <button key={x.app} type="button" aria-pressed={target === x.app} onClick={() => setTarget(x.app)} className={chip(target === x.app)}>
+                        {x.name}
+                      </button>
+                    ))}
+                  </div>
+                ) : null}
               </fieldset>
 
               <fieldset className="mt-4">

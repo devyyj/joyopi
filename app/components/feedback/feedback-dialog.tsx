@@ -14,6 +14,8 @@ interface FeedbackButtonProps {
   lang: Lang;
   /** 고를 수 있는 앱(사이트 전체는 맨 앞에 자동으로 붙는다) */
   apps: FeedbackTarget[];
+  /** 창을 열 때 미리 골라 둘 대상(강의 페이지에서는 그 강의). 없으면 사이트 전체 */
+  initial?: FeedbackApp | null;
   className?: string;
   children: ReactNode;
 }
@@ -24,7 +26,7 @@ const loadPanel = () => import('./feedback-panel');
 const FeedbackPanel = dynamic(loadPanel, { ssr: false });
 
 /** 「의견 보내기」 버튼. 누르면 의견 창(feedback-panel.tsx)을 연다 */
-export default function FeedbackButton({ lang, apps, className, children }: FeedbackButtonProps) {
+export default function FeedbackButton({ lang, apps, initial, className, children }: FeedbackButtonProps) {
   const [open, setOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
   return (
@@ -42,7 +44,7 @@ export default function FeedbackButton({ lang, apps, className, children }: Feed
       >
         {children}
       </button>
-      {mounted ? <FeedbackPanel lang={lang} apps={apps} open={open} onOpenChange={setOpen} /> : null}
+      {mounted ? <FeedbackPanel lang={lang} apps={apps} initial={initial ?? null} open={open} onOpenChange={setOpen} /> : null}
     </>
   );
 }

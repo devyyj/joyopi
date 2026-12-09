@@ -1,0 +1,7 @@
+/* 넓은 화면(lg)에서 왼쪽 목차를 접으면 본문 카드가 그만큼 넓어진다. 상태는 <html data-lecture-toc="closed"> */
+@media (min-width: 1024px) {
+  .lec-grid { grid-template-columns: 280px minmax(0, 1fr); }
+  html[data-lecture-toc='closed'] .lec-grid { grid-template-columns: 52px minmax(0, 1fr); }
+  html[data-lecture-toc='closed'] .lec-aside { display: none; }
+  html[data-lecture-toc='closed'] .lec-rail { display: block; }
+}

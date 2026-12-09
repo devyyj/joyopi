@@ -5,6 +5,7 @@ import PageHero from '@/app/components/page-hero';
 import ExternalLink from '@/app/components/external-link';
 import FeedbackButton from '@/app/components/feedback/feedback-dialog';
 import { feedbackTargets } from '@/app/components/feedback/targets';
+import { courseTarget } from '@/app/components/feedback/course-targets';
 import { getApps } from '@/app/apps/_lib/apps';
 import { bandButton, bandYellow, monoLabel, pill, tile } from '@/app/components/tile-style';
 import { coursePath, LEARN_BASE, releaseLabel, courses, findCourse, itemPath } from '../_lib/courses';
@@ -65,10 +66,10 @@ export default async function CoursePage({ params }: CourseParams) {
               <ExternalLink href={course.url} lang="ko" className={`${pill} bg-primary font-bold text-primary-foreground`}>
                 인프런 강의 보기
               </ExternalLink>
-              <Link href={itemPath(course.slug, first.slug)} className={`${pill} border border-[#5A554C] text-[#F5F2EA] hover:bg-white/10`}>
+              <Link href={itemPath(course.slug, first.slug)} className={`${pill} border border-[#1B1B1B]/35 text-[#1B1B1B] hover:bg-[#1B1B1B]/5 dark:border-[#5A554C] dark:text-[#F5F2EA] dark:hover:bg-white/10`}>
                 자료 처음부터 읽기
               </Link>
-              <Link href={LEARN_BASE} className={`${pill} border border-[#5A554C] text-[#F5F2EA] hover:bg-white/10`}>
+              <Link href={LEARN_BASE} className={`${pill} border border-[#1B1B1B]/35 text-[#1B1B1B] hover:bg-[#1B1B1B]/5 dark:border-[#5A554C] dark:text-[#F5F2EA] dark:hover:bg-white/10`}>
                 <span aria-hidden="true" className="mr-1">←</span>강의 목록
               </Link>
             </div>
@@ -94,12 +95,12 @@ export default async function CoursePage({ params }: CourseParams) {
             <li key={st.key} className="relative">
               {i < steps.length - 1 ? <span aria-hidden="true" className="absolute -bottom-[30px] left-[19px] top-[30px] w-0.5 bg-border" /> : null}
               <Link href={st.href} className="group flex items-center gap-4 rounded-[14px] py-2.5 pr-2">
-                <span className="relative z-10 grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[#1B1B1B] font-brand text-[15px] font-extrabold tabular-nums text-[#F5F2EA] group-hover:bg-[#B8440A] dark:bg-[#F5F2EA] dark:text-[#1B1B1B] dark:group-hover:bg-[#FF8A3D]">
+                <span className="relative z-10 grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[#EADFC8] font-brand text-[14px] font-bold tabular-nums text-[#6B5F4C] ring-1 ring-[#DDD0B4] transition-colors group-hover:bg-[#B23C0A] group-hover:text-[#FFF7EE] group-hover:ring-[#B23C0A] dark:bg-[#2A2622] dark:text-[#C9BFAE] dark:ring-white/10 dark:group-hover:bg-[#FF8A3D] dark:group-hover:text-[#1B1B1B]">
                   {st.mark}
                 </span>
                 <span className="flex min-w-0 flex-1 flex-col">
-                  {st.label ? <span className="text-[12px] font-bold text-muted">{st.label}</span> : null}
-                  <span className="text-[17px] font-extrabold leading-snug group-hover:text-[#B8440A] dark:group-hover:text-[#FF8A3D] sm:text-[18px]">{st.title}</span>
+                  {st.label ? <span className="text-[12px] text-muted">{st.label}</span> : null}
+                  <span className="text-[17px] font-semibold leading-snug text-[#2E2A25] group-hover:text-[#B8440A] dark:text-[#ECE6DA] dark:group-hover:text-[#FF8A3D] sm:text-[18px]">{st.title}</span>
                 </span>
                 <span aria-hidden="true" className="text-muted group-hover:text-[#B8440A] dark:group-hover:text-[#FF8A3D]">→</span>
               </Link>
@@ -111,9 +112,9 @@ export default async function CoursePage({ params }: CourseParams) {
       <section className={`${tile} ${bandYellow} flex flex-wrap items-center justify-between gap-4`}>
         <div className="min-w-0 flex-[1_1_320px]">
           <p className="font-display text-[22px]">자료에서 막힌 곳, 틀린 곳이 있나요?</p>
-          <p className="mt-1 text-[15px]">의견을 보내 주시면 다음 개정에 반영합니다.</p>
+          <p className="mt-1 text-[15px]">편하게 알려 주세요. 꼼꼼히 확인해서 자료를 고쳐 두겠습니다.</p>
         </div>
-        <FeedbackButton lang="ko" apps={feedbackTargets(getApps('ko'))} className={bandButton}>
+        <FeedbackButton lang="ko" apps={feedbackTargets(getApps('ko'))} initial={courseTarget(course.slug)} className={bandButton}>
           의견 보내기
         </FeedbackButton>
       </section>

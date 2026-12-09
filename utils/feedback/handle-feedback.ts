@@ -13,6 +13,10 @@ export const FEEDBACK_APPS = {
   likeloop: 'LikeLoop',
   /** joyopi.com 웹의 「의견 보내기」에서 「사이트 전체」를 고른 의견 */
   joyopi: '사이트(joyopi.com)',
+  /** joyopi.com 강의 자료 페이지의 의견(강의마다 하나) */
+  'course-system-design': '강의: 시스템 디자인 실전',
+  'course-distributed-transaction': '강의: 분산 트랜잭션',
+  'course-race-condition': '강의: 동시성 문제(Race Condition)',
 } as const;
 export type FeedbackApp = keyof typeof FEEDBACK_APPS;
 

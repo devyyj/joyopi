@@ -142,9 +142,9 @@ export default async function Home({ params }: LangParams) {
       <div aria-hidden="true" className="m-progress" />
 
       {/* 인사 */}
-      <section className="m-hero flex flex-wrap items-end justify-between gap-x-10 gap-y-6 rounded-[28px] bg-[#1B1B1B] p-6 text-[#F5F2EA] sm:p-9 lg:px-11 lg:py-10 dark:bg-[#221F1B] dark:ring-1 dark:ring-white/10">
+      <section className="m-hero flex flex-wrap items-end justify-between gap-x-10 gap-y-6 rounded-[28px] bg-[#EADFC8] p-6 text-[#1B1B1B] ring-1 ring-[#DDD0B4] sm:p-9 lg:px-11 lg:py-10 dark:bg-[#221F1B] dark:text-[#F5F2EA] dark:ring-white/10">
         <div className="min-w-0 flex-[999_1_420px]">
-          <p aria-hidden="true" className="font-brand text-base font-extrabold text-[#FF8A3D]">
+          <p aria-hidden="true" className="font-brand text-base font-extrabold text-[#B23C0A] dark:text-[#FF8A3D]">
             <span className="m-type">&gt; hello_</span>
           </p>
           <h1 className={`hero-title mt-3 text-[32px] leading-[1.15] min-[400px]:text-[36px] ${t.title[1].length > 10 ? 'sm:text-[44px] lg:text-[52px]' : 'sm:text-[56px] lg:text-[64px]'}`}>
@@ -153,7 +153,7 @@ export default async function Home({ params }: LangParams) {
             {t.title[1]}
             <span aria-hidden="true" className="cursor-blink ml-[0.12em] inline-block h-[0.12em] w-[0.5em] bg-[#E8590C]" />
           </h1>
-          <p className="mt-3 max-w-[520px] text-[16px] leading-relaxed text-[#DDD6C8] sm:text-[17px]">{t.intro}</p>
+          <p className="mt-3 max-w-[520px] text-[16px] leading-relaxed text-[#4A4438] dark:text-[#DDD6C8] sm:text-[17px]">{t.intro}</p>
           <VisitorLine />
         </div>
         <dl
@@ -161,12 +161,12 @@ export default async function Home({ params }: LangParams) {
           className="flex flex-[1_1_220px] flex-wrap gap-x-4 gap-y-1 font-brand text-[13px] lg:max-w-[260px] lg:flex-col lg:gap-0 lg:text-[14px]"
         >
           {ledger.map(([key, name, n]) => (
-            <div key={key} className="flex items-baseline gap-1.5 lg:justify-between lg:border-b lg:border-white/10 lg:py-2 lg:last:border-b-0">
-              <dt className="text-[#8F887B]">
+            <div key={key} className="flex items-baseline gap-1.5 lg:justify-between lg:border-b lg:border-[#1B1B1B]/15 dark:lg:border-white/10 lg:py-2 lg:last:border-b-0">
+              <dt className="text-[#6B5F4C] dark:text-[#8F887B]">
                 <span aria-hidden="true">{key}</span>
                 <span className="sr-only">{name}</span>
               </dt>
-              <dd className="font-extrabold tabular-nums text-[#FF8A3D] lg:text-[20px]">
+              <dd className="font-extrabold tabular-nums text-[#B23C0A] dark:text-[#FF8A3D] lg:text-[20px]">
                 {/* 화면에는 0부터 세어 올라가는 숫자를 CSS로 그리고, 글자 자체는 처음부터 실제 값이다 */}
                 <span className="m-count" style={{ '--to': n } as React.CSSProperties}>
                   {n}

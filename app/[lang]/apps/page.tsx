@@ -42,11 +42,11 @@ export default async function AppsIndex({ params }: LangParams) {
         aside={
           <ul aria-label={t.countsAria} className="flex flex-[1_1_220px] flex-wrap gap-x-4 gap-y-1 font-brand text-[13px] lg:max-w-[240px] lg:flex-col lg:gap-0 lg:text-[14px]">
             {ledger.map(([key, n, spoken]) => (
-              <li key={key} className="flex items-baseline gap-1.5 lg:justify-between lg:border-b lg:border-white/10 lg:py-2 lg:last:border-b-0">
-                <span aria-hidden="true" className="text-[#8F887B]">
+              <li key={key} className="flex items-baseline gap-1.5 lg:justify-between lg:border-b lg:border-[#1B1B1B]/15 dark:lg:border-white/10 lg:py-2 lg:last:border-b-0">
+                <span aria-hidden="true" className="text-[#6B5F4C] dark:text-[#8F887B]">
                   {key}
                 </span>
-                <span aria-hidden="true" className="font-extrabold tabular-nums text-[#FF8A3D] lg:text-[20px]">
+                <span aria-hidden="true" className="font-extrabold tabular-nums text-[#B23C0A] dark:text-[#FF8A3D] lg:text-[20px]">
                   <span className="m-count" style={{ '--to': n } as React.CSSProperties}>
                     {n}
                   </span>

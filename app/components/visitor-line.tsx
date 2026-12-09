@@ -51,14 +51,14 @@ export default function VisitorLine() {
 
   const item = (key: string, value: string) => (
     <span className="whitespace-nowrap">
-      <span className="text-[#8F887B]">{key}</span> <span className="tabular-nums text-[#FF8A3D]">{value}</span>
+      <span className="text-[#6B5F4C] dark:text-[#8F887B]">{key}</span> <span className="tabular-nums text-[#B23C0A] dark:text-[#FF8A3D]">{value}</span>
     </span>
   );
 
   return (
     <p
       data-state={stats === undefined ? 'loading' : stats ? 'ready' : 'failed'}
-      className="mt-5 flex min-h-5 flex-wrap gap-x-3.5 gap-y-1 font-brand text-[13px] text-[#DDD6C8]"
+      className="mt-5 flex min-h-5 flex-wrap gap-x-3.5 gap-y-1 font-brand text-[13px] text-[#4A4438] dark:text-[#DDD6C8]"
     >
       {stats ? (
         <>

@@ -60,7 +60,7 @@ export default async function LearnPage() {
           <>
             <p>현업에서 부딪힌 문제를 코드와 숫자로 풀어 보는 강의입니다. 영상은 인프런에서 보고, 강의 자료는 이곳에서 함께 봅니다.</p>
             <div className="mt-5">
-              <ExternalLink href={INFLEARN_PROFILE_URL} lang="ko" className={`${pill} border border-[#5A554C] text-[#F5F2EA] hover:bg-white/10`}>
+              <ExternalLink href={INFLEARN_PROFILE_URL} lang="ko" className={`${pill} border border-[#1B1B1B]/35 text-[#1B1B1B] hover:bg-[#1B1B1B]/5 dark:border-[#5A554C] dark:text-[#F5F2EA] dark:hover:bg-white/10`}>
                 인프런 강사 페이지
               </ExternalLink>
             </div>
@@ -68,7 +68,7 @@ export default async function LearnPage() {
         }
         aside={
           inflearn ? (
-            <p className="font-brand text-[14px] text-[#DDD6C8]">{t.courseStats(inflearn.stats.students, inflearn.stats.rating, inflearn.stats.reviews)}</p>
+            <p className="font-brand text-[14px] text-[#4A4438] dark:text-[#DDD6C8]">{t.courseStats(inflearn.stats.students, inflearn.stats.rating, inflearn.stats.reviews)}</p>
           ) : null
         }
       />

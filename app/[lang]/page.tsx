@@ -277,6 +277,12 @@ export default async function Home({ params }: LangParams) {
               </li>
             ))}
           </ul>
+          {/* 강의 자료(한국어만 있다) */}
+          {lang === 'ko' ? (
+            <Link href="/learn" className="m-link inline-flex min-h-8 items-center text-[15px] font-bold text-[#2F4F42] dark:text-[#A9C7B9]">
+              강의 자료 보기 →
+            </Link>
+          ) : null}
         </section>
 
         {/* 새 소식 */}

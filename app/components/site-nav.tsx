@@ -7,7 +7,8 @@ import { Menu, X } from 'lucide-react';
 import type { SiteLink } from './site-links';
 import { NewWindowIcon } from './external-link';
 
-const isActive = (pathname: string, href: string) => pathname === href || pathname.startsWith(`${href}/`);
+const startsAt = (pathname: string, base: string) => pathname === base || pathname.startsWith(`${base}/`);
+const isActive = (pathname: string, item: SiteLink) => startsAt(pathname, item.href);
 
 /** 헤더의 대표 메뉴. 넓은 화면에서는 가로로 늘어놓고, 좁은 화면에서는 버튼으로 펼친다. */
 interface SiteNavProps {
@@ -23,7 +24,7 @@ export default function SiteNav({ items, labels }: SiteNavProps) {
     <>
       <nav aria-label={labels.mainMenu} className="hidden lg:flex items-center gap-1">
         {items.map((item) => {
-          const active = isActive(pathname, item.href);
+          const active = isActive(pathname, item);
           return (
             <Link
               key={item.href}
@@ -65,7 +66,7 @@ export default function SiteNav({ items, labels }: SiteNavProps) {
         >
           <ul className="mx-auto max-w-[1160px] px-4 py-2">
             {items.map((item) => {
-              const active = isActive(pathname, item.href);
+              const active = isActive(pathname, item);
               return (
                 <li key={item.href}>
                   <Link

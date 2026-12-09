@@ -1,5 +1,6 @@
 import type { MetadataRoute } from 'next';
 import { FALLBACK_LANG, LANGS, localePath } from '@/app/_i18n/config';
+import { allItems, coursePath, courses, itemPath } from '@/app/(korean)/learn/_lib/courses';
 
 // 검색엔진용 사이트맵(/sitemap.xml). robots.ts가 이 주소를 알린다.
 // 언어 없는 예전 주소(307)는 넣지 않고 실제 페이지만 넣는다. 메아리(/echo)는 noindex라 뺀다.
@@ -35,7 +36,15 @@ export const LOCALIZED_PATHS = [
 ] as const;
 
 /** `app/(korean)/` 아래 한국어 전용 페이지(주소에 언어가 없다) */
-export const KOREAN_PATHS = ['/about', '/news', '/policies', '/support'] as const;
+export const KOREAN_PATHS = ['/about', '/learn', '/news', '/policies', '/support'] as const;
+
+/** 강의 자료(`/learn/[course]`, 용어 사전, `/learn/[course]/[item]`: 빌드 때 만드는 동적 경로) */
+export const LECTURE_ITEM_PATHS = [
+  ...courses.map((c) => coursePath(c.slug)),
+  ...courses.filter((c) => c.glossary).map((c) => `${coursePath(c.slug)}/glossary`),
+  ...allItems.map((i) => itemPath(i.course, i.item)),
+];
+
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const localized = LOCALIZED_PATHS.flatMap((path) => {
@@ -45,6 +54,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     };
     return LANGS.map((lang) => ({ url: `${SITE}${localePath(lang, path)}`, alternates: { languages } }));
   });
-  const korean = KOREAN_PATHS.map((path) => ({ url: `${SITE}${path}` }));
+  const korean = [...KOREAN_PATHS, ...LECTURE_ITEM_PATHS].map((path) => ({ url: `${SITE}${path}` }));
   return [...localized, ...korean];
 }

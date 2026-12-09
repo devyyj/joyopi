@@ -14,14 +14,14 @@ describe('SiteNav (대표 메뉴)', () => {
     mockPathname.mockReturnValue('/');
   });
 
-  it('대표 메뉴를 앱·영상·강의·소식·소개 순서로 보여 준다 (2026-11-29 홈 개편: 유튜브·인프런은 홈 #media 하나로, 지원은 앱 카드·푸터로)', () => {
+  it('대표 메뉴를 앱·영상·강의·소식·소개 순서로 보여 준다 (2026-12-09: 영상은 홈 유튜브 칸, 강의는 /learn 으로 나눔. 지원은 앱 카드·푸터로)', () => {
     render(<SiteNav />);
     const nav = screen.getByRole('navigation', { name: '주 메뉴' });
     const links = within(nav).getAllByRole('link');
-    expect(links.map((a) => a.textContent)).toEqual(['앱', '영상·강의', '소식', '소개']);
+    expect(links.map((a) => a.textContent)).toEqual(['앱', '영상', '강의', '소식', '소개']);
     // 모두 사이트 안이라 새 창으로 열지 않는다
-    expect(links.map((a) => a.getAttribute('target'))).toEqual([null, null, null, null]);
-    expect(links.map((a) => a.getAttribute('href'))).toEqual(['/ko/apps', '/ko#media', '/news', '/about']);
+    expect(links.map((a) => a.getAttribute('target'))).toEqual([null, null, null, null, null]);
+    expect(links.map((a) => a.getAttribute('href'))).toEqual(['/ko/apps', '/ko#youtube', '/learn', '/news', '/about']);
   });
 
   it('에코는 메뉴에 없다 (주소를 아는 사람만 들어간다)', () => {
@@ -45,7 +45,7 @@ describe('SiteNav (대표 메뉴)', () => {
 
     fireEvent.click(screen.getByRole('button', { name: '메뉴 열기' }));
     const mobile = screen.getByRole('navigation', { name: '모바일 메뉴' });
-    expect(within(mobile).getAllByRole('link').map((a) => a.getAttribute('href'))).toEqual(['/ko/apps', '/ko#media', '/news', '/about']);
+    expect(within(mobile).getAllByRole('link').map((a) => a.getAttribute('href'))).toEqual(['/ko/apps', '/ko#youtube', '/learn', '/news', '/about']);
     expect(screen.getByRole('button', { name: '메뉴 닫기' })).toHaveAttribute('aria-expanded', 'true');
 
     fireEvent.click(within(mobile).getByRole('link', { name: '소식' }));
@@ -64,13 +64,15 @@ describe('SiteNav (대표 메뉴)', () => {
     const links = within(nav).getAllByRole('link');
     expect(links.map((a) => a.textContent)).toEqual([
       'アプリ',
-      '動画・講座',
+      '動画',
+      '講座',
       'お知らせ',
       'JOYOPIについて',
     ]);
-    expect(links.map((a) => a.getAttribute('href'))).toEqual(['/ja/apps', '/ja#media', '/news', '/about']);
+    expect(links.map((a) => a.getAttribute('href'))).toEqual(['/ja/apps', '/ja#youtube', '/learn', '/news', '/about']);
     expect(links[2]).toHaveAttribute('hreflang', 'ko');
     expect(links[3]).toHaveAttribute('hreflang', 'ko');
+    expect(links[4]).toHaveAttribute('hreflang', 'ko');
     expect(screen.getByRole('button', { name: 'メニューを開く' })).toBeInTheDocument();
   });
 });

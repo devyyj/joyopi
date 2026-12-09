@@ -6,7 +6,6 @@ import { localePath, type Lang } from '@/app/_i18n/config';
 import { getDictionary } from '@/app/_i18n/dictionary';
 import { getApps } from '@/app/apps/_lib/apps';
 import { YOUTUBE_CHANNEL_URL } from '@/utils/youtube/feed';
-import { INFLEARN_PROFILE_URL } from '@/utils/inflearn/profile';
 
 export interface SiteLink {
   label: string;
@@ -17,26 +16,28 @@ export interface SiteLink {
   external?: boolean;
 }
 
-/** 헤더 대표 메뉴(2026-11-29 홈 개편): 앱 · 영상·강의(홈 #media) · 소식 · 소개. 지원은 앱 카드와 푸터에 둔다 */
+/** 헤더 대표 메뉴: 앱 · 영상(홈 유튜브 칸) · 강의(/learn, 한국어) · 소식 · 소개. 지원은 앱 카드와 푸터에 둔다.
+ * 2026-12-09 「영상·강의」 하나였던 메뉴를 유튜브 영상과 인프런 강의로 나눴다 */
 export const getNavItems = (lang: Lang): SiteLink[] => {
   const t = getDictionary(lang).nav;
   const ko = lang === 'ko' ? undefined : 'ko';
   return [
     { label: t.apps, href: localePath(lang, '/apps') },
-    { label: t.media, href: `${localePath(lang, '/')}#media` },
+    { label: t.videos, href: `${localePath(lang, '/')}#youtube` },
+    { label: t.courses, href: '/learn', hrefLang: ko },
     { label: t.news, href: '/news', hrefLang: ko },
     { label: t.about, href: '/about', hrefLang: ko },
   ];
 };
 
-/** 푸터 메뉴: 앱 · 유튜브 · 강의(사이트 밖) · 소식 · 지원 · 소개 */
+/** 푸터 메뉴: 앱 · 유튜브(사이트 밖) · 강의(/learn) · 소식 · 지원 · 소개 */
 export const getFooterNavItems = (lang: Lang): SiteLink[] => {
   const t = getDictionary(lang).nav;
   const ko = lang === 'ko' ? undefined : 'ko';
   return [
     { label: t.apps, href: localePath(lang, '/apps') },
     { label: t.youtube, href: YOUTUBE_CHANNEL_URL, external: true },
-    { label: t.courses, href: INFLEARN_PROFILE_URL, external: true },
+    { label: t.courses, href: '/learn', hrefLang: ko },
     { label: t.news, href: '/news', hrefLang: ko },
     { label: t.support, href: '/support', hrefLang: ko },
     { label: t.about, href: '/about', hrefLang: ko },

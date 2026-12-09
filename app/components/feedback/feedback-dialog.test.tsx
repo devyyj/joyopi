@@ -17,7 +17,10 @@ describe('FeedbackButton (의견 보내기)', () => {
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: '의견 보내기' }));
     expect(await screen.findByRole('dialog', { name: '의견 보내기' }, { timeout: 5000 })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: '아기록' })).toBeInTheDocument();
+    // 대상은 「사이트 / 앱 / 강의」 묶음으로 고른다(앱이 하나면 「앱」을 누르면 바로 그 앱)
+    const appsGroup = screen.getByRole('button', { name: '앱' });
+    fireEvent.click(appsGroup);
+    expect(appsGroup).toHaveAttribute('aria-pressed', 'true');
   });
 
   it('닫았다 다시 열어도 쓰던 글이 남아 있다', async () => {

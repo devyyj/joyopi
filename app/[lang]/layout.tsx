@@ -2,7 +2,7 @@ import '../globals.css';
 import type { Metadata } from 'next';
 import { LANGS } from '@/app/_i18n/config';
 import { resolveLang, type LangParams } from '@/app/_i18n/page';
-import SiteShell, { bodyClassName, htmlClassName } from '@/app/components/site-shell';
+import SiteShell, { ThemeScript, bodyClassName, htmlClassName } from '@/app/components/site-shell';
 import { getSiteMetadata } from '@/app/site-metadata';
 
 // 앱 관련 페이지(/ko/…, /ja/…, /en/…)의 루트 레이아웃. <html lang>이 주소의 언어를 따른다.
@@ -22,7 +22,10 @@ export async function generateMetadata({ params }: LangParams): Promise<Metadata
 export default async function LangRootLayout({ children, params }: LangParams & { children: React.ReactNode }) {
   const lang = await resolveLang(params);
   return (
-    <html lang={lang} className={htmlClassName}>
+    <html lang={lang} suppressHydrationWarning className={htmlClassName}>
+      <head>
+        <ThemeScript />
+      </head>
       <body className={bodyClassName}>
         <SiteShell lang={lang}>{children}</SiteShell>
       </body>

@@ -4,12 +4,13 @@ import { getDictionary } from '@/app/_i18n/dictionary';
 import { getApps } from '@/app/apps/_lib/apps';
 import SiteNav from './site-nav';
 import LanguageSwitcher from './language-switcher';
+import ThemeToggle from './theme-toggle';
 import BrandLogo from './brand/brand-logo';
 import FeedbackButton from './feedback/feedback-dialog';
 import { feedbackTargets } from './feedback/targets';
 import { getNavItems } from './site-links';
 
-/** 공통 헤더: 로고, 대표 메뉴, 의견 보내기, 언어 전환. 로그인은 없다. 높이는 64px로 고정하고, 스크롤하면 아래 선만 나타난다(globals.css). */
+/** 공통 헤더: 로고, 대표 메뉴, 의견 보내기, 라이트·다크 전환, 언어 전환. 로그인은 없다. 높이는 64px로 고정하고, 스크롤하면 아래 선만 나타난다(globals.css). */
 const MainHeader = ({ lang }: { lang: Lang }) => {
   const t = getDictionary(lang);
   return (
@@ -39,6 +40,7 @@ const MainHeader = ({ lang }: { lang: Lang }) => {
           >
             {t.nav.feedback}
           </FeedbackButton>
+          <ThemeToggle labels={t.nav} />
           <LanguageSwitcher lang={lang} label={t.nav.language} />
         </div>
       </div>

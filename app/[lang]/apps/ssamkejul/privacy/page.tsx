@@ -162,7 +162,7 @@ const ko: DocLocale = {
       heading: '9. 개인정보 보호책임자와 문의',
       body: (
         <p>
-          개인정보 보호책임자: {BUSINESS_INFO.privacyOfficer}(대표, {BUSINESS_INFO.nameKo}), 이메일 {mail}, 전화 {BUSINESS_INFO.phone}. 열람 등 요청과 개인정보 관련 문의·불만도 같은 곳에서 받습니다.
+          개인정보 보호책임자: {BUSINESS_INFO.privacyOfficer}(대표, {BUSINESS_INFO.nameKo}), 이메일 {mail}. 열람 등 요청과 개인정보 관련 문의·불만도 같은 곳에서 받습니다.
         </p>
       ),
     },

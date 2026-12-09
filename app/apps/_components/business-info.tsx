@@ -3,15 +3,13 @@ import { BUSINESS_INFO, type BusinessInfoData } from '../_lib/business-info';
 
 export type { Lang };
 
-const LABELS: Record<Lang, Record<'heading' | 'name' | 'representative' | 'registration' | 'mailOrder' | 'address' | 'phone' | 'email', string>> = {
+const LABELS: Record<Lang, Record<'heading' | 'name' | 'representative' | 'registration' | 'mailOrder' | 'email', string>> = {
   ko: {
     heading: '사업자 정보',
     name: '상호',
     representative: '대표자',
     registration: '사업자등록번호',
     mailOrder: '통신판매업 신고번호',
-    address: '주소',
-    phone: '전화',
     email: '이메일',
   },
   en: {
@@ -20,8 +18,6 @@ const LABELS: Record<Lang, Record<'heading' | 'name' | 'representative' | 'regis
     representative: 'Representative',
     registration: 'Business registration no.',
     mailOrder: 'Mail-order business report no.',
-    address: 'Address',
-    phone: 'Phone',
     email: 'Email',
   },
   ja: {
@@ -30,8 +26,6 @@ const LABELS: Record<Lang, Record<'heading' | 'name' | 'representative' | 'regis
     representative: '代表者',
     registration: '事業者登録番号',
     mailOrder: '通信販売業届出番号',
-    address: '住所',
-    phone: '電話',
     email: 'メール',
   },
 };
@@ -42,7 +36,7 @@ interface BusinessInfoProps {
   className?: string;
 }
 
-/** 사업자 정보 표. 값이 없는 항목은 줄을 만들지 않는다. */
+/** 사업자 정보 표. 값이 없는 항목은 줄을 만들지 않는다. 주소·전화는 싣지 않는다(business-info.ts 머리말). */
 export default function BusinessInfo({ lang = 'ko', info = BUSINESS_INFO, className = '' }: BusinessInfoProps) {
   const t = LABELS[lang];
   const rows: [string, string | null][] = [
@@ -50,8 +44,6 @@ export default function BusinessInfo({ lang = 'ko', info = BUSINESS_INFO, classN
     [t.representative, lang === 'ko' ? info.representative : info.representativeEn],
     [t.registration, info.registrationNumber],
     [t.mailOrder, info.mailOrderNumber],
-    [t.address, lang === 'ko' ? info.addressKo : info.addressEn],
-    [t.phone, info.phone],
   ];
 
   return (

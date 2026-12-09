@@ -27,7 +27,7 @@ export default function NewsList({ items, sources }: { items: NewsEntry[]; sourc
   const months = [...new Set(shown.map((n) => n.date.slice(0, 7)))];
 
   const chip = (on: boolean) =>
-    `inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full text-sm ${on ? 'bg-[#F5F2EA] text-[#1B1B1B]' : 'bg-[#2A2825] text-[#F5F2EA] hover:bg-[#3A3733]'}`;
+    `inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full text-sm ${on ? 'bg-[#1B1B1B] text-[#F5F2EA] dark:bg-[#F5F2EA] dark:text-[#1B1B1B]' : 'bg-[#F5F2EA] text-[#1B1B1B] hover:bg-white dark:bg-[#2A2825] dark:text-[#F5F2EA] dark:hover:bg-[#3A3733]'}`;
 
   return (
     <>
@@ -54,17 +54,17 @@ export default function NewsList({ items, sources }: { items: NewsEntry[]; sourc
                 const site = n.source === 'site';
                 return (
                   <li key={n.key}>
-                    <article className={`${tile} flex h-full flex-col gap-2.5 ${site ? 'bg-[#1B1B1B] text-[#F5F2EA] dark:bg-[#221F1B] dark:ring-1 dark:ring-white/10' : cardOutline}`}>
+                    <article className={`${tile} flex h-full flex-col gap-2.5 ${site ? 'bg-[#EADFC8] text-[#1B1B1B] ring-1 ring-[#DDD0B4] dark:bg-[#221F1B] dark:text-[#F5F2EA] dark:ring-white/10' : cardOutline}`}>
                       <div className="flex items-center gap-2.5">
                         {n.icon ? (
                           <Image src={n.icon} alt="" width={40} height={40} className="h-10 w-10 rounded-xl" />
                         ) : (
-                          <span aria-hidden="true" className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#F5F2EA] font-brand text-[15px] font-extrabold text-[#1B1B1B]">
+                          <span aria-hidden="true" className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#1B1B1B] font-brand text-[15px] font-extrabold text-[#F5F2EA] dark:bg-[#F5F2EA] dark:text-[#1B1B1B]">
                             <span className="text-[#E8590C]">&gt;</span>j
                           </span>
                         )}
                         <span className="text-sm">{n.sourceName}</span>
-                        <span className={`ml-auto rounded-full px-2.5 py-1 text-xs ${site ? 'bg-[#2A2825]' : n.tag === '공지' ? 'bg-[#FFE8A3] text-[#1B1B1B]' : `${SOFT[n.source] ?? 'bg-secondary'} text-[#1B1B1B]`}`}>
+                        <span className={`ml-auto rounded-full px-2.5 py-1 text-xs ${site ? 'bg-[#F5F2EA] dark:bg-[#2A2825]' : n.tag === '공지' ? 'bg-[#FFE8A3] text-[#1B1B1B]' : `${SOFT[n.source] ?? 'bg-secondary'} text-[#1B1B1B]`}`}>
                           {n.tag}
                         </span>
                       </div>
@@ -77,13 +77,13 @@ export default function NewsList({ items, sources }: { items: NewsEntry[]; sourc
                         </Link>
                       </h3>
                       {n.lines.length > 1 ? (
-                        <ul className={`list-disc pl-[18px] text-sm leading-relaxed ${site ? 'text-[#DDD6C8]' : 'text-muted'}`}>
+                        <ul className={`list-disc pl-[18px] text-sm leading-relaxed ${site ? 'text-[#4A4438] dark:text-[#DDD6C8]' : 'text-muted'}`}>
                           {n.lines.map((l) => (
                             <li key={l}>{l}</li>
                           ))}
                         </ul>
                       ) : (
-                        <p className={`text-sm leading-relaxed ${site ? 'text-[#DDD6C8]' : 'text-muted'}`}>{n.lines[0]}</p>
+                        <p className={`text-sm leading-relaxed ${site ? 'text-[#4A4438] dark:text-[#DDD6C8]' : 'text-muted'}`}>{n.lines[0]}</p>
                       )}
                     </article>
                   </li>

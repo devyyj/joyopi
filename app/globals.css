@@ -169,7 +169,8 @@ body[data-hide-header="true"] footer[data-site-footer] {
 
   /* 통계 숫자가 0부터 올라간다 */
   .m-count { position: relative; display: inline-block; color: transparent; counter-reset: n var(--n); animation: m-count 800ms var(--ease-out) 300ms both; }
-  .m-count::after { content: counter(n); content: counter(n) / ""; position: absolute; inset: 0; color: #FF8A3D; text-align: center; }
+  .m-count::after { content: counter(n); content: counter(n) / ""; position: absolute; inset: 0; color: #B23C0A; text-align: center; }
+  .dark .m-count::after { color: #FF8A3D; }
   @keyframes m-count { from { --n: 0; } to { --n: var(--to); } }
 
   .m-link { transition: background-size var(--dur-fast) var(--ease-out); }

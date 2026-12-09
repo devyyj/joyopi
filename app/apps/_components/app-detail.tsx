@@ -127,22 +127,22 @@ export default function AppDetail({ app, lang }: { app: AppEntry; lang: Lang }) 
           </section>
         ) : null}
 
-        <section className={`${tile} bg-[#1B1B1B] text-[#F5F2EA] dark:bg-[#221F1B] dark:ring-1 dark:ring-white/10`}>
+        <section className={`${tile} bg-[#EADFC8] text-[#1B1B1B] ring-1 ring-[#DDD0B4] dark:bg-[#221F1B] dark:text-[#F5F2EA] dark:ring-white/10`}>
           <h2 className="font-display text-2xl">{t.supportAndPolicies}</h2>
           <ul className="mt-3.5 flex flex-wrap gap-2">
             {app.links.map((link) => (
               <li key={link.href}>
-                <Link href={link.href} className="inline-flex min-h-11 items-center rounded-full bg-[#2A2825] px-4 text-sm hover:bg-[#3A3733]">
+                <Link href={link.href} className="inline-flex min-h-11 items-center rounded-full bg-[#F5F2EA] px-4 text-sm hover:bg-white dark:bg-[#2A2825] dark:hover:bg-[#3A3733]">
                   {link.label}
                 </Link>
               </li>
             ))}
           </ul>
-          <p className="mt-3.5 text-sm text-[#DDD6C8]">{t.feedbackHint}</p>
+          <p className="mt-3.5 text-sm text-[#4A4438] dark:text-[#DDD6C8]">{t.feedbackHint}</p>
           <FeedbackButton
             lang={lang}
             apps={feedbackTargets(getApps(lang))}
-            className="m-btn mt-3 inline-flex min-h-11 cursor-pointer items-center rounded-full bg-[#F5F2EA] px-5 text-sm text-[#1B1B1B]"
+            className="m-btn mt-3 inline-flex min-h-11 cursor-pointer items-center rounded-full bg-[#1B1B1B] px-5 text-sm text-[#F5F2EA] dark:bg-[#F5F2EA] dark:text-[#1B1B1B]"
           >
             {dict.feedback.title}
           </FeedbackButton>

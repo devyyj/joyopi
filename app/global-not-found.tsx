@@ -2,7 +2,7 @@ import './globals.css';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { LANGS, LANG_NAMES, localePath } from '@/app/_i18n/config';
-import SiteShell, { bodyClassName, htmlClassName } from '@/app/components/site-shell';
+import SiteShell, { ThemeScript, bodyClassName, htmlClassName } from '@/app/components/site-shell';
 
 // 어느 경로에도 맞지 않는 주소의 404. 루트 레이아웃이 둘(언어별 app/[lang], 한국어 전용 app/(korean))이라
 // 한 레이아웃으로 404를 만들 수 없어 Next.js의 global-not-found를 쓴다(next.config.ts experimental.globalNotFound).
@@ -20,7 +20,10 @@ const MESSAGES = [
 
 export default function GlobalNotFound() {
   return (
-    <html lang="ko" className={htmlClassName}>
+    <html lang="ko" suppressHydrationWarning className={htmlClassName}>
+      <head>
+        <ThemeScript />
+      </head>
       <body className={bodyClassName}>
         <SiteShell lang="ko">
           <div className="mx-auto w-full max-w-3xl px-4 py-16">

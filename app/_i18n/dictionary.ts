@@ -23,6 +23,7 @@ const ko = {
     openMenu: '메뉴 열기',
     closeMenu: '메뉴 닫기',
     language: '언어',
+    darkMode: '다크 모드',
     /** 새 창 링크의 화면 낭독기 안내(business/apps/common.md 9장) */
     newWindow: '(새 창에서 열려요)',
   },
@@ -151,6 +152,7 @@ const ja: Dictionary = {
     openMenu: 'メニューを開く',
     closeMenu: 'メニューを閉じる',
     language: '言語',
+    darkMode: 'ダークモード',
     newWindow: '（新しいウィンドウで開きます）',
   },
   footer: {
@@ -274,6 +276,7 @@ const en: Dictionary = {
     openMenu: 'Open menu',
     closeMenu: 'Close menu',
     language: 'Language',
+    darkMode: 'Dark mode',
     newWindow: '(opens in a new window)',
   },
   footer: {

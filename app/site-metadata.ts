@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import type { Lang } from '@/app/_i18n/config';
 import { getDictionary } from '@/app/_i18n/dictionary';
+import { THEME_COLORS } from '@/app/components/theme';
 
 // 로고 에셋 원본: business/brand/logo (joyopi 브랜드)
 export const viewport: Viewport = {
@@ -8,10 +9,8 @@ export const viewport: Viewport = {
   initialScale: 1,
   maximumScale: 1,
   userScalable: false,
-  themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#F5F2EA' },
-    { media: '(prefers-color-scheme: dark)', color: '#161513' },
-  ],
+  // 기본은 라이트. 다크를 고르면 브라우저에서 바꾼다(app/components/theme.ts)
+  themeColor: THEME_COLORS.light,
 };
 
 const OG_LOCALES: Record<Lang, string> = { ko: 'ko_KR', ja: 'ja_JP', en: 'en_US' };

@@ -38,7 +38,8 @@ export default async function CoursePage({ params }: CourseParams) {
         const [head, sub] = ch.title.split(/:\s*/);
         return {
           key: ch.id,
-          mark: String(i).padStart(2, '0'),
+          // 장 번호는 1부터: 제목 앞 번호(「1. 시작하기」)를 쓰고, 없으면 순서 + 1
+          mark: (ch.title.match(/^(\d+)\./)?.[1] ?? String(i + 1)).padStart(2, '0'),
           label: sub,
           title: head.replace(/^\d+\.\s*/, ''),
           href: itemPath(course.slug, ch.videos[0].slug),

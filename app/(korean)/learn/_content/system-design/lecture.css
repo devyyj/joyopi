@@ -300,6 +300,7 @@
 .lecture .calc.rule td:first-child{color:var(--fg);white-space:nowrap}
 .lecture .calc.nfr td:first-child{color:var(--fg)}
 .lecture .calc.nfr td:last-child{font-weight:400}
+@media (max-width:520px){.lecture .calc.nfr th:first-child{width:32%}.lecture .calc.nfr th:nth-child(2){width:33%}.lecture .calc.nfr td small{font-size:12px}}
 .lecture table{border-collapse:collapse;width:100%;font-size:15.9px}
 .lecture th,.lecture td{padding:7px 10px;border-bottom:1px solid var(--grid);text-align:left;vertical-align:top}
 .lecture th{color:var(--fg2);font-weight:500;font-size:13.6px}
@@ -328,9 +329,24 @@
 .lecture .dtable.decide td:nth-child(4)::before{content:"비교"}
 .lecture .dtable.decide td:nth-child(5)::before{content:"결정";color:var(--accent)}
 .lecture .dtable.decide td:nth-child(5){font-weight:600}
+.lecture .dtable.capq td,.lecture .dtable.caps td{padding-left:96px}
+.lecture .dtable.capq td:nth-child(1),.lecture .dtable.caps td:nth-child(1){padding-left:0}
+.lecture .dtable.capq td:nth-child(2),.lecture .dtable.caps td:nth-child(2){font-weight:600}
+.lecture .dtable.capq td small,.lecture .dtable.caps td small{display:block;font-weight:400;font-size:13.6px;color:var(--fg2)}
+.lecture .dtable.capq td:nth-child(2)::before{content:"한 대 처리량"}
+.lecture .dtable.caps td:nth-child(2)::before{content:"한 대 용량"}
+.lecture .dtable.capq td:nth-child(3)::before,.lecture .dtable.caps td:nth-child(3)::before{content:"왜 이만큼인가"}
 @media (max-width:520px){.lecture .dtable td{padding-left:0}
 .lecture .dtable td::before{position:static;display:block}}
 @media (max-width:520px){.lecture .dtable.decide td{padding-left:0}}
+@media (max-width:520px){.lecture .dtable.capq td,.lecture .dtable.caps td{padding-left:0}}
+.lecture .calc.req th{width:150px;vertical-align:top;color:var(--fg);font-weight:700;font-size:15.9px;white-space:nowrap}
+.lecture .calc.req td ul{margin:0;padding-left:1.1em}
+.lecture .calc.req td li{margin:2px 0}
+.lecture .calc.req tr:last-child th,.lecture .calc.req tr:last-child td{border-bottom:0}
+@media (max-width:520px){.lecture .calc.req th,.lecture .calc.req td{display:block;width:auto}.lecture .calc.req th{border-bottom:0;padding-bottom:0}}
+@media (max-width:520px){.lecture .calc.res thead{display:none}.lecture .calc.res table,.lecture .calc.res tbody{display:block}.lecture .calc.res tr{display:block;padding:10px 14px;border-bottom:1px solid var(--line)}.lecture .calc.res tr:last-child{border-bottom:0}.lecture .calc.res td{display:inline;border:0;padding:0}.lecture .calc.res td:nth-child(1){font-weight:700}.lecture .calc.res td:nth-child(2){margin-left:8px;color:var(--accent);font-weight:600}.lecture .calc.res td:nth-child(3){display:block;margin-top:4px}}
+@media (max-width:520px){.lecture .calc.calc3 thead{display:none}.lecture .calc.calc3 table,.lecture .calc.calc3 tbody{display:block}.lecture .calc.calc3 tr{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;padding:10px 14px;border-bottom:1px solid var(--line)}.lecture .calc.calc3 tr:last-child{border-bottom:0}.lecture .calc.calc3 td{border:0;padding:0;text-align:left}.lecture .calc.calc3 td:nth-child(1){order:1;font-weight:700}.lecture .calc.calc3 td:nth-child(3){order:2;color:var(--accent);font-weight:600}.lecture .calc.calc3 td:nth-child(2){order:3;width:100%;color:var(--fg2)}}
 .lecture .bulb{background:var(--accent-soft);border-radius:8px;padding:10px 14px;font-size:15.9px}
 .lecture .bulb::before{content:"💡 "}
 .lecture .ask{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:8px;padding:12px 16px;display:flex;flex-direction:column;gap:4px}

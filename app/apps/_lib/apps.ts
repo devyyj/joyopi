@@ -134,10 +134,9 @@ const SOURCES: AppSource[] = [
   },
   {
     slug: 'agirok',
-    upcoming: 'soon',
     icon: '/apps/agirok/icon.png',
-    appStore: null,
-    googlePlayUrl: null,
+    appStore: { id: '6834302496', country: { ko: 'kr', ja: 'jp', en: 'us' } },
+    googlePlayUrl: 'https://play.google.com/store/apps/details?id=com.joyopi.agirok',
     pages: [
       { key: 'privacy', path: '/apps/agirok/privacy' },
       { key: 'support', path: '/apps/agirok/support' },

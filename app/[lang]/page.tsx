@@ -254,9 +254,13 @@ export default async function Home({ params }: LangParams) {
         {/* 인프런 강의 */}
         <section id="courses" className={`${tile} flex scroll-mt-20 flex-col gap-3 bg-[#CFE8DC] text-[#1B1B1B] dark:bg-[#1C2823] dark:text-[#F5F2EA] dark:ring-1 dark:ring-white/10`}>
           <div className="flex flex-wrap items-start justify-between gap-3">
-            <div>
-              <h2 className="font-display text-[26px] leading-tight">{t.courses}</h2>
-              {inflearn ? <p className="mt-0.5 text-[14px] text-[#2F4F42] dark:text-[#A9C7B9]">{t.courseStats(inflearn.stats.students, inflearn.stats.rating, inflearn.stats.reviews)}</p> : null}
+            <div className="flex items-center gap-3.5">
+              {/* 인프런 공식 앱 아이콘(cdn.inflearn.com/dist/icon-192x192.png) */}
+              <Image src="/inflearn-logo.png" alt="" width={56} height={56} className="h-14 w-14 shrink-0 rounded-2xl" />
+              <div>
+                <h2 className="font-display text-[26px] leading-tight">{t.courses}</h2>
+                {inflearn ? <p className="mt-0.5 text-[14px] text-[#2F4F42] dark:text-[#A9C7B9]">{t.courseStats(inflearn.stats.students, inflearn.stats.rating, inflearn.stats.reviews)}</p> : null}
+              </div>
             </div>
             <ExternalLink href={inflearnProfileUrl(lang)} lang={lang} className={`${pill} bg-[#1B1B1B] text-[#F5F2EA] dark:bg-[#F5F2EA] dark:text-[#1B1B1B]`}>
               {t.instructorPage}

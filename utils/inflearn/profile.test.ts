@@ -24,6 +24,11 @@ describe('parseInflearnPage', () => {
     ]);
   });
 
+  it('강사 숫자 사이에 다른 필드가 끼어도 읽는다(2026-12 인프런이 satisfactionPercent 추가)', () => {
+    const s = '{"user":{"id":1167019,"name":"조요피","hasRoadmap":false},"reviewAverage":"5.0","satisfactionPercent":100,"reviewCount":22,"studentCount":199,"courseCount":2,"hasRoadmap":false}';
+    expect(parseInflearnPage(page(s)).stats).toEqual({ students: 199, reviews: 22, rating: '5.0' });
+  });
+
   it('같은 강의가 여러 번 나와도 한 번만, 모르는 난이도는 OTHER', () => {
     const c = course(1, 'a-course', 'A \\"강의\\"', 'MASTER');
     const r = parseInflearnPage(page(summary, c, c), 'ja');

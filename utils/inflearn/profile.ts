@@ -75,9 +75,12 @@ const toLevel = (v: string | undefined): CourseLevel =>
 
 /** 강의 목록 페이지 HTML에서 강사 숫자와 강의를 꺼낸다. 숫자를 못 찾으면 예외 */
 export function parseInflearnPage(html: string, lang: InflearnLang = 'ko'): InflearnProfile {
-  const stat = html.match(/"reviewAverage":"([\d.]+)","reviewCount":(\d+),"studentCount":(\d+)/);
-  if (!stat) throw new Error('인프런 강사 숫자를 찾지 못했습니다');
-  const stats: InflearnStats = { rating: stat[1], reviews: Number(stat[2]), students: Number(stat[3]) };
+  // 강사 요약 객체: reviewAverage부터 그 객체가 닫힐 때까지에서 필드를 따로 찾는다(필드 순서·사이 필드가 바뀌어도 읽게)
+  const summary = html.match(/"reviewAverage":"([\d.]+)"[^{}]*/);
+  const reviews = summary?.[0].match(/"reviewCount":(\d+)/)?.[1];
+  const students = summary?.[0].match(/"studentCount":(\d+)/)?.[1];
+  if (!summary || !reviews || !students) throw new Error('인프런 강사 숫자를 찾지 못했습니다');
+  const stats: InflearnStats = { rating: summary[1], reviews: Number(reviews), students: Number(students) };
 
   const courses: Course[] = [];
   const seen = new Set<string>();

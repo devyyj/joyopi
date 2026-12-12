@@ -155,7 +155,7 @@ describe('홈', () => {
     // 의견 보내기는 로그인 없이 창으로, 긴 문의는 메일
     expect(screen.getByRole('button', { name: '의견 보내기' })).toBeInTheDocument();
     expect(hasMailLink()).toBe(true);
-    expect(container.textContent).toContain('같이 일하자는 제안은 메일로 보내 주세요');
+    expect(container.textContent).toContain('자세한 문의는 메일로 보내 주세요');
     expect(hrefs()).not.toContain('/board');
     expect(container.innerHTML).not.toContain('/echo');
   });

@@ -61,7 +61,7 @@ const ko = {
     seeAll: '전체 보기',
     feedbackTitle: ['불편한 점, 바라는 기능', '편하게 알려 주세요'],
     feedbackBody: '로그인 없이 바로 보낼 수 있어요. 답장이 필요하면 이메일만 남겨 주세요.',
-    collab: '같이 일하자는 제안은 메일로 보내 주세요',
+    collab: '자세한 문의는 메일로 보내 주세요',
     published: (date: string) => `${Number(date.slice(5, 7))}월 ${Number(date.slice(8, 10))}일`,
   },
   feedback: {
@@ -191,7 +191,7 @@ const ja: Dictionary = {
     seeAll: 'すべて見る',
     feedbackTitle: ['困ったこと、ほしい機能', '気軽に教えてください'],
     feedbackBody: 'ログインなしですぐ送れます。返信がほしいときはメールアドレスだけ残してください。',
-    collab: 'お仕事のご相談はメールでどうぞ',
+    collab: '詳しいお問い合わせはメールでどうぞ',
     published: (date: string) => `${Number(date.slice(5, 7))}月${Number(date.slice(8, 10))}日`,
   },
   feedback: {
@@ -318,7 +318,7 @@ const en: Dictionary = {
     seeAll: 'See all',
     feedbackTitle: ['Something bugging you?', 'Tell me anytime'],
     feedbackBody: 'Send it right away, no sign-in. Leave your email if you want a reply.',
-    collab: 'For work and collaboration, email me',
+    collab: 'For detailed questions, email me',
     published: (date: string) => new Date(`${date}T00:00:00Z`).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' }),
   },
   feedback: {

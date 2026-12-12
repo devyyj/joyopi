@@ -340,6 +340,11 @@
 .lecture .dtable td::before{position:static;display:block}}
 @media (max-width:520px){.lecture .dtable.decide td{padding-left:0}}
 @media (max-width:520px){.lecture .dtable.capq td,.lecture .dtable.caps td{padding-left:0}}
+.lecture .dtable.pattern td{padding-left:96px}
+.lecture .dtable.pattern td:nth-child(1){padding-left:0}
+.lecture .dtable.pattern td:nth-child(2)::before{content:"하는 일"}
+.lecture .dtable.pattern td:nth-child(3)::before{content:"넘어가는 조건"}
+@media (max-width:520px){.lecture .dtable.pattern td{padding-left:0}}
 .lecture .calc.req th{width:150px;vertical-align:top;color:var(--fg);font-weight:700;font-size:15.9px;white-space:nowrap}
 .lecture .calc.req td ul{margin:0;padding-left:1.1em}
 .lecture .calc.req td li{margin:2px 0}
@@ -513,3 +518,6 @@
 .lecture ul{list-style:disc}.lecture ol{list-style:decimal}
 .lecture details>summary{display:list-item}
 .lecture th small.sig{display:block;margin-top:1px;font-size:12px;font-weight:600;color:var(--accent);letter-spacing:0}
+.lecture .calc.scope td:first-child{font-weight:700;white-space:nowrap;color:var(--fg2)}
+.lecture .calc.scope td+td{line-height:1.7}
+@media (max-width:520px){.lecture .calc.scope thead{display:none}.lecture .calc.scope table,.lecture .calc.scope tbody,.lecture .calc.scope tr,.lecture .calc.scope td{display:block}.lecture .calc.scope td{border:0}.lecture .calc.scope td:first-child{padding-bottom:0}.lecture .calc.scope tr+tr{border-top:1px solid var(--grid)}}

@@ -150,7 +150,8 @@ describe('홈', () => {
     expect(container.textContent).toContain('수강생 195명 · 평점 5.0 · 수강평 22개');
     expect(hrefs()).toEqual(expect.arrayContaining(['https://www.inflearn.com/ko/users/1167019/@joyopi', 'https://www.inflearn.com/ko/course/distributed-transact-1']));
     // 새 소식: 앱 새 소식(앱 이름 붙여)과 사이트 소식
-    expect(container.textContent).toContain('신내림 받은 김대리 · 손님이 또렷하게 보여요');
+    // 최근 글이 바뀌어도 깨지지 않게 특정 글이 아니라 「앱 이름 · 제목」 모양만 본다
+    expect(container.textContent).toMatch(/(돌멍타임|아기록|쌤케줄|LikeLoop|신내림 받은 김대리) · \S/);
     expect(hrefs()).toContain('/news');
     // 의견 보내기는 로그인 없이 창으로, 긴 문의는 메일
     expect(screen.getByRole('button', { name: '의견 보내기' })).toBeInTheDocument();

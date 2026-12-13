@@ -1,5 +1,21 @@
 [
   {
+    "id": "update-1.1.1",
+    "date": "2026-12-13",
+    "kind": "update",
+    "version": "1.1.1",
+    "title": {
+      "ko": "1.1.1 업데이트",
+      "ja": "1.1.1 アップデート",
+      "en": "Version 1.1.1"
+    },
+    "body": {
+      "ko": "- 홈에서 수유·깬 지·기저귀·오늘 기록을 카드로 한눈에 봐요\n- 잠금화면·홈 화면 위젯으로 마지막 기록을 바로 확인해요\n- 리포트에 수면·수유 추이 그래프와 평균 수유 간격이 생겼어요\n- 지난 날 기록을 추가하고, 초대 링크로 가족을 바로 불러요\n- 분유는 탄 양으로 시작하고 먹은 양은 나중에 넣을 수 있어요",
+      "ja": "- ホームで授乳・起きてからの時間・おむつ・今日の記録をカードでひと目で確認できます\n- ロック画面・ホーム画面のウィジェットで最後の記録をすぐ確認できます\n- レポートに睡眠・授乳の推移グラフと平均授乳間隔を追加しました\n- 過去の日の記録を追加でき、招待リンクで家族をすぐ招待できます\n- ミルクは作った量で始めて、飲んだ量はあとから入力できます",
+      "en": "- See feeds, time awake, diapers and today at a glance on Home cards\n- Check the latest log instantly with Lock Screen and Home Screen widgets\n- Reports now show sleep and feeding trends and the average feeding interval\n- Add logs for past days and invite family with a link\n- Start a bottle with the amount prepared and enter how much was drunk later"
+    }
+  },
+  {
     "id": "update-1.0.1",
     "date": "2026-12-12",
     "kind": "update",

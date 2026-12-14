@@ -1,5 +1,21 @@
 [
   {
+    "id": "update-1.1.2",
+    "date": "2026-12-14",
+    "kind": "update",
+    "version": "1.1.2",
+    "title": {
+      "ko": "1.1.2 업데이트",
+      "ja": "1.1.2 アップデート",
+      "en": "Version 1.1.2"
+    },
+    "body": {
+      "ko": "- iPad에서 세로·가로 화면 모두 넓게 쓸 수 있어요\n- iPad 가로 화면에서는 홈이 두 칸으로 나뉘고, 리포트 그래프가 나란히 보여요",
+      "ja": "- iPadで縦・横どちらの画面でも広く使えるようになりました\n- iPadの横画面では、ホームが2列になり、レポートのグラフが並んで表示されます",
+      "en": "- Agirok now works on iPad in both portrait and landscape\n- In landscape on iPad, Home shows two columns and Report charts sit side by side"
+    }
+  },
+  {
     "id": "update-1.1.1",
     "date": "2026-12-13",
     "kind": "update",

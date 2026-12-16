@@ -10,7 +10,6 @@ import { bandButton, bandYellow, monoLabel, pill, tile } from '@/app/components/
 import { coursePath, LEARN_BASE, type Course } from '../_lib/courses';
 import LectureToc from './lecture-toc';
 import { TocCloseButton, TocOpenButton } from './toc-toggle';
-import { TOC_KEY } from './toc-key';
 import './lecture-shell.css';
 import '../_content/system-design/lecture.css';
 import '../_content/notion.css';
@@ -68,12 +67,7 @@ export default function LectureShell({ course, current, where, children }: Lectu
         </div>
       </details>
 
-      {/* 목차를 접어 둔 상태를 그리기 전에 적용해 깜빡이지 않게 한다 */}
-      <script
-        dangerouslySetInnerHTML={{
-          __html: `try{if(localStorage.getItem('${TOC_KEY}')==='closed')document.documentElement.dataset.lectureToc='closed'}catch(e){}`,
-        }}
-      />
+      {/* 목차를 접어 둔 상태는 그리기 전에 루트 레이아웃의 LectureTocScript(lecture-toc-script.tsx)가 적용한다 */}
       <div className="lec-grid grid items-start gap-3 sm:gap-4">
         <aside className="lec-aside sticky top-20 hidden max-h-[calc(100vh-6rem)] overflow-y-auto rounded-[28px] border border-border bg-card p-4 lg:block">
           <div className="mb-2 ml-2.5 flex items-center justify-between">

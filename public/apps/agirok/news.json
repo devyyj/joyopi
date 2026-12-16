@@ -1,5 +1,21 @@
 [
   {
+    "id": "update-1.1.3",
+    "date": "2026-12-17",
+    "kind": "update",
+    "version": "1.1.3",
+    "title": {
+      "ko": "1.1.3 업데이트",
+      "ja": "1.1.3 アップデート",
+      "en": "Version 1.1.3"
+    },
+    "body": {
+      "ko": "- 가족이 다른 폰에서 남긴 기록도 앱을 열지 않아도 잠금화면 위젯에 반영돼요\n- iPhone이 정하는 때에 바뀌어 몇 분에서 30분쯤 걸릴 수 있어요",
+      "ja": "- 家族が別のスマホで記録した内容も、アプリを開かなくてもロック画面ウィジェットに反映されるようになりました\n- 更新のタイミングはiPhoneが決めるため、数分から30分ほどかかることがあります",
+      "en": "- Records your family adds on their phones now show up on your Lock Screen widget without opening the app\n- iPhone decides when widgets refresh, so it can take a few minutes up to about 30 minutes"
+    }
+  },
+  {
     "id": "update-1.1.2",
     "date": "2026-12-14",
     "kind": "update",
